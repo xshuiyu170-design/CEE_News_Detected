@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEE News Radar — 中东欧新闻与信源地图控制台（波兰中心）</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet.js 作为未填高德 Key 时的无缝备用底图，填入高德 Key 后自动切换为高德地图 JS API 2.0 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#070b14',
+                            900: '#0d1322',
+                            850: '#131b2e',
+                            800: '#1a243b',
+                        },
+                        poland: {
+                            red: '#dc143c',
+                            glow: 'rgba(220, 20, 60, 0.45)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: #070b14;
+            color: #e2e8f0;
+            overflow: hidden;
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(13, 19, 34, 0.6); }
+        ::-webkit-scrollbar-thumb { background: #283554; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3d5180; }
+
+        .leaflet-container { background: #070b14 !important; font-family: 'Inter', sans-serif !important; }
+        .leaflet-popup-content-wrapper {
+            background: rgba(13, 19, 34, 0.95) !important;
+            backdrop-filter: blur(12px);
+            color: #f1f5f9 !important;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 12px !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 0 15px rgba(220, 20, 60, 0.15) !important;
+            padding: 2px;
+        }
+        .leaflet-popup-tip { background: rgba(13, 19, 34, 0.95) !important; border: 1px solid rgba(99, 102, 241, 0.35); }
+        .leaflet-popup-close-button { color: #94a3b8 !important; font-size: 18px !important; padding: 6px 8px !important; }
+        .leaflet-popup-close-button:hover { color: #ffffff !important; }
+        .leaflet-control-attribution { background: rgba(7, 11, 20, 0.75) !important; color: #64748b !important; font-size: 10px !important; border-top-left-radius: 6px; }
+        .leaflet-control-attribution a { color: #94a3b8 !important; }
+
+        .amap-info-content {
+            background: rgba(13, 19, 34, 0.96) !important;
+            backdrop-filter: blur(12px);
+            color: #f1f5f9 !important;
+            border: 1px solid rgba(99, 102, 241, 0.4) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.75) !important;
+            padding: 12px !important;
+        }
+        .amap-info-sharp { border-top-color: rgba(13, 19, 34, 0.96) !important; }
+        .amap-info-close { color: #94a3b8 !important; right: 8px !important; top: 8px !important; }
+        .amap-logo, .amap-copyright { opacity: 0.55; }
+
+        .radar-marker { position: relative; display: flex; align-items: center; justify-content: center; }
+        .radar-core { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #ffffff; z-index: 2; transition: transform 0.2s ease; }
+        .radar-marker:hover .radar-core { transform: scale(1.3); }
+        .radar-ring { position: absolute; border-radius: 50%; animation: pulseRing 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; z-index: 1; pointer-events: none; }
+
+        .hub-warsaw .radar-core { width: 18px; height: 18px; background: #dc143c; box-shadow: 0 0 16px #dc143c, 0 0 30px rgba(220, 20, 60, 0.8); }
+        .hub-warsaw .radar-ring { width: 48px; height: 48px; border: 2px solid rgba(220, 20, 60, 0.85); background: rgba(220, 20, 60, 0.18); }
+        .node-poland .radar-core { width: 13px; height: 13px; background: #f43f5e; box-shadow: 0 0 10px rgba(244, 63, 94, 0.8); }
+        .node-poland .radar-ring { width: 30px; height: 30px; border: 1.5px solid rgba(244, 63, 94, 0.7); }
+        .node-cee .radar-core { width: 11px; height: 11px; background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.75); }
+        .node-cee .radar-ring { width: 26px; height: 26px; border: 1px solid rgba(56, 189, 248, 0.55); }
+        .node-custom .radar-core { width: 14px; height: 14px; background: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.9); }
+        .node-custom .radar-ring { width: 34px; height: 34px; border: 1.5px solid rgba(245, 158, 11, 0.8); }
+
+        .city-label-tag {
+            position: absolute; top: 18px; white-space: nowrap;
+            background: rgba(7, 11, 20, 0.82); border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #e2e8f0; font-size: 10px; font-family: 'JetBrains Mono', monospace;
+            padding: 1px 5px; border-radius: 4px; pointer-events: none; backdrop-filter: blur(4px);
+        }
+        .hub-warsaw .city-label-tag {
+            top: 22px; background: rgba(220, 20, 60, 0.9); border-color: #fda4af;
+            color: #ffffff; font-weight: 700; font-size: 11px;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.45); opacity: 0.95; }
+            80% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen select-none md:select-auto">
+
+    <!-- 顶部控制台导航栏 -->
+    <header class="h-14 bg-slate-900/95 border-b border-slate-800 px-3 md:px-5 flex items-center justify-between z-30 shrink-0 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-rose-600/20 border border-rose-500/40 flex items-center justify-center relative">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping absolute"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 relative"></span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-sm md:text-base font-bold tracking-tight text-white">CEE NEWS RADAR</h1>
+                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                        HUB: WARSAW (52.23°N, 21.01°E)
+                    </span>
+                </div>
+                <p class="text-[11px] text-slate-400 hidden lg:block">中东欧主流新闻信源与地缘事件空间检索控制台</p>
+            </div>
+        </div>
+
+        <!-- 快捷区域跳转按钮组 -->
+        <div class="hidden xl:flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+            <button onclick="flyToPreset('poland')" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-600/20 text-rose-300 border border-rose-500/30 hover:bg-rose-600/30 transition">
+                🇵🇱 波兰核心
+            </button>
+            <button onclick="flyToPreset('v4')" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 transition">
+                维谢格拉德 V4
+            </button>
+            <button onclick="flyToPreset('baltic')" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 transition">
+                波罗的海走廊
+            </button>
+            <button onclick="flyToPreset('balkans')" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 transition">
+                巴尔干/东南欧
+            </button>
+            <button onclick="flyToPreset('all')" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 transition">
+                中东欧全景
+            </button>
+        </div>
+
+        <!-- 右侧操作按钮：高德 Key 配置 + 实时RSS + 新增落点 -->
+        <div class="flex items-center gap-2">
+            <button id="amapConfigBtn" onclick="openAmapModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 shadow-sm transition">
+                <span>🔑</span>
+                <span id="amapBtnLabel">填入高德 API Key</span>
+            </button>
+
+            <button id="liveRssBtn" onclick="fetchLiveRssFeeds()" title="尝试拉取中东欧英文媒体最新 RSS 动态" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-750 text-sky-300 border border-slate-700 transition">
+                <svg class="w-3.5 h-3.5" id="rssSpinIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span class="hidden sm:inline">同步实时源</span>
+            </button>
+
+            <button onclick="openPinModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/20 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span>+ 新闻落点</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主体双栏区域 -->
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+        
+        <!-- 左侧控制面板 -->
+        <aside class="w-full md:w-[390px] lg:w-[420px] h-[48%] md:h-full bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col z-20 shrink-0">
+            
+            <div class="p-3 border-b border-slate-800/90 space-y-2.5 bg-slate-900/95">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="searchInput" oninput="applyFilters()" placeholder="搜索城市(如 Warsaw, Gdańsk, Prague)、媒体或关键词..." class="w-full bg-slate-950 border border-slate-800 focus:border-rose-500/60 focus:outline-none rounded-lg pl-9 pr-8 py-1.5 text-xs text-slate-200 placeholder-slate-500">
+                    <button id="clearSearchBtn" onclick="resetAllFilters()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-white text-xs">✕</button>
+                </div>
+
+                <!-- 板块筛选 Pills -->
+                <div class="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar" id="regionFilters">
+                    <button data-region="ALL" onclick="setRegionFilter('ALL')" class="region-pill active px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap bg-rose-600 text-white">全部区域</button>
+                    <button data-region="POLAND" onclick="setRegionFilter('POLAND')" class="region-pill px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">🇵🇱 波兰枢纽</button>
+                    <button data-region="V4" onclick="setRegionFilter('V4')" class="region-pill px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">V4 集团</button>
+                    <button data-region="BALTIC" onclick="setRegionFilter('BALTIC')" class="region-pill px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">波罗的海</button>
+                    <button data-region="BALKANS" onclick="setRegionFilter('BALKANS')" class="region-pill px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">巴尔干/东南欧</button>
+                    <button data-region="REGIONAL" onclick="setRegionFilter('REGIONAL')" class="region-pill px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">泛区域网</button>
+                </div>
+
+                <!-- 媒体政治光谱与阵营筛选 Pills -->
+                <div class="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar" id="stanceFilters">
+                    <button data-stance="ALL" onclick="setStanceFilter('ALL')" class="stance-pill active px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-indigo-600 text-white">全部阵营</button>
+                    <button data-stance="OFFICIAL" onclick="setStanceFilter('OFFICIAL')" class="stance-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-amber-300 hover:bg-slate-750">🏛️ 官方/执政党</button>
+                    <button data-stance="LIBERAL" onclick="setStanceFilter('LIBERAL')" class="stance-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-sky-300 hover:bg-slate-750">⚖️ 自由派/独立调查</button>
+                    <button data-stance="ESTABLISHMENT" onclick="setStanceFilter('ESTABLISHMENT')" class="stance-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-emerald-300 hover:bg-slate-750">💼 商业/建制派</button>
+                    <button data-stance="SECURITY" onclick="setStanceFilter('SECURITY')" class="stance-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-purple-300 hover:bg-slate-750">🛡️ 地缘安全共识</button>
+                </div>
+
+                <!-- 视图模式切换 Tab -->
+                <div class="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800/80">
+                    <button id="tabEvents" onclick="switchSidebarTab('events')" class="py-1 rounded-md text-xs font-semibold bg-slate-800 text-white shadow-sm transition">
+                        📍 事件地点追踪 (<span id="eventCountBadge">0</span>)
+                    </button>
+                    <button id="tabOutlets" onclick="switchSidebarTab('outlets')" class="py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition">
+                        📰 平台信源目录 (<span id="outletCountBadge">0</span>)
+                    </button>
+                </div>
+
+                <div id="activeCityBanner" class="hidden items-center justify-between bg-rose-950/50 border border-rose-500/40 rounded-lg px-2.5 py-1.5 text-xs">
+                    <div class="flex items-center gap-1.5 text-rose-200">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <span>已定位节点：<strong id="activeCityName" class="font-mono text-white">Warsaw</strong></span>
+                    </div>
+                    <button onclick="clearCitySelection()" class="text-[11px] text-rose-300 hover:text-white underline">显示全区</button>
+                </div>
+            </div>
+
+            <!-- 列表滚动内容区 -->
+            <div id="sidebarListContainer" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+                <!-- 动态渲染卡片 -->
+            </div>
+
+            <!-- 底部状态栏 -->
+            <div class="px-3 py-2 bg-slate-950 border-t border-slate-800/90 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                <span id="statusIndicator" class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span>已加载 18 个中东欧权威信源</span>
+                </span>
+                <button onclick="resetMapToWarsaw()" class="text-rose-400 hover:text-rose-300 transition">回中心: 华沙</button>
+            </div>
+        </aside>
+
+        <!-- 右侧交互地图区 -->
+        <section class="flex-1 h-[52%] md:h-full relative bg-slate-950">
+            <div id="amapBannerNotice" class="absolute top-3 right-3 z-30 bg-slate-900/95 backdrop-blur-md border border-amber-500/40 rounded-xl px-3 py-2 text-xs shadow-xl flex items-center gap-2.5 max-w-md">
+                <span id="amapBannerDot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
+                <span id="amapBannerText" class="text-slate-200">当前为默认底图</span>
+                <button onclick="openAmapModal()" class="px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition shrink-0">
+                    点击写入高德 Key
+                </button>
+            </div>
+
+            <div id="ceeMap" class="w-full h-full z-10"></div>
+
+            <div class="absolute top-3 left-3 z-20 bg-slate-900/85 backdrop-blur-md border border-slate-800 rounded-xl p-2.5 text-[11px] shadow-xl pointer-events-auto">
+                <div class="font-semibold text-slate-200 mb-1.5 flex items-center justify-between gap-4">
+                    <span>地图雷达图例</span>
+                    <label class="flex items-center gap-1 cursor-pointer text-[10px] text-slate-400 hover:text-slate-200">
+                        <input type="checkbox" id="toggleLinesChk" checked onchange="toggleHubLines()" class="accent-rose-500 rounded">
+                        <span>波兰辐射网</span>
+                    </label>
+                </div>
+                <div class="space-y-1 text-slate-300">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-600 border border-white shadow-[0_0_8px_#dc143c]"></span>
+                        <span>华沙核心枢纽 (Warsaw HQ)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 border border-white"></span>
+                        <span>波兰重点城市节点</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 border border-white"></span>
+                        <span>中东欧各国首都/枢纽</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 border border-white"></span>
+                        <span>自定义突发新闻落点</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden sm:flex absolute bottom-6 right-3 z-20 bg-slate-900/85 backdrop-blur-md border border-slate-800 rounded-lg px-3 py-1.5 text-[11px] font-mono text-slate-400 items-center gap-3 shadow-lg">
+                <span id="cursorCoords">52.2297° N, 21.0122° E</span>
+                <span class="text-slate-700">|</span>
+                <span class="text-rose-400">CENTER: POLAND</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- 突发新闻快速落点弹窗 -->
+    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <h3 class="text-sm font-bold text-white">添加新闻事件到地图雷达</h3>
+                </div>
+                <button onclick="closePinModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
+            </div>
+
+            <form id="customPinForm" onsubmit="handleAddCustomPin(event)" class="mt-4 space-y-3.5 text-xs">
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">新闻事发城市（支持英文或常用中文名）*</label>
+                    <input type="text" id="pinCityInput" list="ceeCitiesDatalist" required placeholder="例如: Rzeszów, Gdańsk, Kraków, Prague, Cluj-Napoca..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
+                    <datalist id="ceeCitiesDatalist"></datalist>
+                    <p class="text-[11px] text-slate-500 mt-1">内置 45+ 个波兰及中东欧城市自动地理编码匹配</p>
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">新闻标题 / 事件摘要 *</label>
+                    <input type="text" id="pinTitleInput" required placeholder="例如：波兰热舒夫枢纽宣布扩建跨境铁路物流中心" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-300 font-medium mb-1">信源名称</label>
+                        <input type="text" id="pinSourceInput" placeholder="如 Notes from Poland" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-medium mb-1">议题标签</label>
+                        <select id="pinCategoryInput" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
+                            <option value="政治与欧盟">政治与欧盟</option>
+                            <option value="经济与能源">经济与能源</option>
+                            <option value="防务与安全">防务与安全</option>
+                            <option value="社会与基建">社会与基建</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">原文链接（可选）</label>
+                    <input type="url" id="pinUrlInput" placeholder="https://..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
+                </div>
+
+                <div id="pinErrorMsg" class="hidden text-rose-400 text-[11px] bg-rose-950/50 border border-rose-500/30 rounded-lg p-2"></div>
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closePinModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition">取消</button>
+                    <button type="submit" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">确认落点定位</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 高德地图 API Key 写入配置弹窗 -->
+    <div id="amapModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-amber-500/40 rounded-2xl w-full max-w-md p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">🔑</span>
+                    <h3 class="text-sm font-bold text-white">配置高德地图 JS API 2.0 密钥</h3>
+                </div>
+                <button onclick="closeAmapModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
+            </div>
+
+            <form onsubmit="saveAmapConfig(event)" class="mt-4 space-y-3.5 text-xs">
+                <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-2.5 text-[11px] text-slate-400 leading-relaxed">
+                    请前往 <a href="https://console.amap.com/dev/key/app" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">高德开放平台控制台</a> 创建「Web端 (JS API)」应用，获取 <strong>Key</strong> 与 <strong>安全密钥 (jscode)</strong> 填入下方即可保存在本地浏览器中并加载高德暗色底图。
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">高德 Web端 (JS API) Key *</label>
+                    <input type="text" id="amapKeyInput" required placeholder="例如：a1b2c3d4e5f6g7h8i9j0..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100 font-mono">
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">安全密钥 (securityJsCode) *</label>
+                    <input type="text" id="amapSecretInput" required placeholder="例如：9f8e7d6c5b4a3210..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100 font-mono">
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="clearAmapConfig()" class="px-3 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-500/30 font-medium transition">
+                        清除本地缓存
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="downloadConfiguredHtml()" title="将当前高德密钥直接写入HTML并下载到本地，以后打开永不丢失" class="px-3 py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 font-medium transition">
+                            📥 导出永久版 HTML
+                        </button>
+                        <button type="submit" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">保存并加载</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 已内置你的个人高德 JS API 2.0 密钥（纯本地运行，零云端成本）
+        const PRESET_AMAP_KEY = "a66293eaab0544f81cdfdb0a637d7bbe";
+        const PRESET_AMAP_SECRET = "dd200543e5265a0411b0b17881fc43a9";
+        const LOCAL_PINS_STORAGE_KEY = "CEE_CUSTOM_NEWS_PINS_V1";
+
+        const CEE_CITIES = {
+            "Warsaw": { cn: "华沙", country: "波兰", region: "POLAND", lat: 52.2297, lng: 21.0122, isHub: true, role: "中东欧地缘与新闻核心枢纽" },
+            "Kraków": { cn: "克拉科夫", country: "波兰", region: "POLAND", lat: 50.0647, lng: 19.9450, role: "波兰南部文化、科技与学术重镇" },
+            "Gdańsk": { cn: "格但斯克", country: "波兰", region: "POLAND", lat: 54.3520, lng: 18.6466, role: "波罗的海核心港口与能源门户" },
+            "Wrocław": { cn: "弗罗茨瓦夫", country: "波兰", region: "POLAND", lat: 51.1079, lng: 17.0385, role: "波兰西部工业与高新技术中心" },
+            "Poznań": { cn: "波兹南", country: "波兰", region: "POLAND", lat: 52.4064, lng: 16.9252, role: "波德经贸走廊与会展枢纽" },
+            "Rzeszów": { cn: "热舒夫", country: "波兰", region: "POLAND", lat: 50.0412, lng: 21.9991, role: "波兰东南部跨境物流与安全前哨" },
+            "Łódź": { cn: "罗兹", country: "波兰", region: "POLAND", lat: 51.7592, lng: 19.4560, role: "中欧班列枢纽与制造业中心" },
+            "Szczecin": { cn: "什切青", country: "波兰", region: "POLAND", lat: 53.4285, lng: 14.5528, role: "波罗的海西翼港口与北约东北军团驻地" },
+            "Lublin": { cn: "卢布林", country: "波兰", region: "POLAND", lat: 51.2465, lng: 22.5684, role: "波兰东部边疆与三海倡议合作城市" },
+            "Katowice": { cn: "卡托维兹", country: "波兰", region: "POLAND", lat: 50.2649, lng: 19.0238, role: "上西里西亚能源转型与重工业核心" },
+            "Białystok": { cn: "比亚韦斯托克", country: "波兰", region: "POLAND", lat: 53.1325, lng: 23.1688, role: "波兰东北部苏瓦乌基走廊门户" },
+
+            "Prague": { cn: "布拉格", country: "捷克", region: "V4", lat: 50.0755, lng: 14.4378, role: "捷克首都 / 中欧政治与媒体中心" },
+            "Brno": { cn: "布尔诺", country: "捷克", region: "V4", lat: 49.1951, lng: 16.6068, role: "捷克司法与半导体科技重镇" },
+            "Bratislava": { cn: "布拉迪斯拉发", country: "斯洛伐克", region: "V4", lat: 48.1486, lng: 17.1077, role: "斯洛伐克首都 / 多瑙河枢纽" },
+            "Košice": { cn: "科希策", country: "斯洛伐克", region: "V4", lat: 48.7164, lng: 21.2611, role: "斯洛伐克东部工业与跨境门户" },
+            "Budapest": { cn: "布达佩斯", country: "匈牙利", region: "V4", lat: 47.4979, lng: 19.0402, role: "匈牙利首都 / 中欧舆论与经贸焦点" },
+            "Debrecen": { cn: "德布勒森", country: "匈牙利", region: "V4", lat: 47.5316, lng: 21.6273, role: "匈牙利东部新能源电池产业聚集区" },
+
+            "Vilnius": { cn: "维尔纽斯", country: "立陶宛", region: "BALTIC", lat: 54.6872, lng: 25.2797, role: "立陶宛首都 / 波罗的海地缘前线" },
+            "Kaunas": { cn: "考纳斯", country: "立陶宛", region: "BALTIC", lat: 54.8985, lng: 23.9036, role: "立陶宛交通枢纽与工业重镇" },
+            "Riga": { cn: "里加", country: "拉脱维亚", region: "BALTIC", lat: 56.9496, lng: 24.1052, role: "拉脱维亚首都 / 波罗的海最大都会" },
+            "Tallinn": { cn: "塔林", country: "爱沙尼亚", region: "BALTIC", lat: 59.4370, lng: 24.7536, role: "爱沙尼亚首都 / 欧洲数字治理中心" },
+
+            "Bucharest": { cn: "布加勒斯特", country: "罗马尼亚", region: "BALKANS", lat: 44.4268, lng: 26.1025, role: "罗马尼亚首都 / 黑海与东南欧枢纽" },
+            "Cluj-Napoca": { cn: "克卢日-纳波卡", country: "罗马尼亚", region: "BALKANS", lat: 46.7712, lng: 23.6236, role: "特兰西瓦尼亚IT科创中心" },
+            "Constanța": { cn: "康斯坦察", country: "罗马尼亚", region: "BALKANS", lat: 44.1598, lng: 28.6348, role: "黑海最大深水港口与能源基地" },
+            "Sofia": { cn: "索非亚", country: "保加利亚", region: "BALKANS", lat: 42.6977, lng: 23.3219, role: "保加利亚首都 / 巴尔干交通枢纽" },
+            "Belgrade": { cn: "贝尔格莱德", country: "塞尔维亚", region: "BALKANS", lat: 44.7866, lng: 20.4489, role: "塞尔维亚首都 / 西巴尔干媒体中心" },
+            "Sarajevo": { cn: "萨拉热窝", country: "波黑", region: "BALKANS", lat: 43.8563, lng: 18.4131, role: "波黑首都 / 巴尔干调查报道核心节点" },
+            "Zagreb": { cn: "萨格勒布", country: "克罗地亚", region: "BALKANS", lat: 45.8150, lng: 15.9819, role: "克罗地亚首都 / 亚得里亚海门户" },
+            "Ljubljana": { cn: "卢布尔雅那", country: "斯洛文尼亚", region: "BALKANS", lat: 46.0569, lng: 14.5058, role: "斯洛文尼亚首都" },
+            "Chișinău": { cn: "基希讷乌", country: "摩尔多瓦", region: "BALKANS", lat: 47.0105, lng: 28.8638, role: "摩尔多瓦首都 / 欧盟东扩前沿" },
+            "Lviv": { cn: "利沃夫", country: "乌克兰", region: "REGIONAL", lat: 49.8397, lng: 24.0297, role: "乌波跨境人道与铁路互联互通枢纽" }
+        };
+
+        const CN_TO_EN_CITY = {};
+        Object.entries(CEE_CITIES).forEach(([en, info]) => {
+            CN_TO_EN_CITY[info.cn] = en;
+            CN_TO_EN_CITY[en.toLowerCase()] = en;
+        });
+
+        const STANCE_META = {
+            OFFICIAL: {
+                label: "🏛️ 官方/执政党",
+                short: "官方/执政党",
+                badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/35",
+                hint: "国家财政或执政党关联，阐述本国政府执政逻辑与政策立场"
+            },
+            LIBERAL: {
+                label: "⚖️ 自由派/独立调查",
+                short: "自由派/独立调查",
+                badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/35",
+                hint: "国际传媒集团或读者众筹支持，亲欧一体化并监督本土民粹/执政党"
+            },
+            ESTABLISHMENT: {
+                label: "💼 商业/建制派",
+                short: "商业/建制派",
+                badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/35",
+                hint: "本土财团或专业财经机构，偏自由市场、宏观投资与务实中立"
+            },
+            SECURITY: {
+                label: "🛡️ 地缘安全共识",
+                short: "地缘安全共识",
+                badgeClass: "bg-purple-500/15 text-purple-300 border-purple-500/35",
+                hint: "法定公共广播对外频道，内政中立但坚定维护北约/欧盟集体防务"
+            }
+        };
+
+        const MEDIA_OUTLETS = [
+            { name: "Notes from Poland", city: "Kraków", country: "波兰", region: "POLAND", stance: "ESTABLISHMENT", lang: "EN", type: "非营利平衡英文网", url: "https://notesfrompoland.com", desc: "波兰最具公信力的全英文新闻与深度解读平台，力求在波兰左右翼博弈间保持客观平衡。" },
+            { name: "TVP World", city: "Warsaw", country: "波兰", region: "POLAND", stance: "OFFICIAL", lang: "EN", type: "公共国际新闻频道", url: "https://tvpworld.com", desc: "波兰国家电视台英文频道（2023年底改组后转向亲欧建制基调），聚焦中东欧安全与三海倡议。" },
+            { name: "PAP (波兰通讯社)", city: "Warsaw", country: "波兰", region: "POLAND", stance: "OFFICIAL", lang: "PL/EN", type: "国家官方通讯社", url: "https://www.pap.pl/en", desc: "波兰最大国家通讯社英文频道，反映波兰现政府官方政策与权威宏观电讯。" },
+            { name: "Onet.pl", city: "Warsaw", country: "波兰", region: "POLAND", stance: "LIBERAL", lang: "PL", type: "头部综合新闻门户", url: "https://www.onet.pl", desc: "德瑞环宇施普林格集团控股，受众偏向城市中产，编辑立场偏亲欧自由派。" },
+            { name: "TVN24", city: "Warsaw", country: "波兰", region: "POLAND", stance: "LIBERAL", lang: "PL/EN", type: "民营新闻电视网", url: "https://tvn24.pl/tvn24-news-in-english", desc: "美国华纳兄弟探索集团旗下，波兰最具影响力的自由派与亲欧监督媒体。" },
+            { name: "Rzeczpospolita", city: "Warsaw", country: "波兰", region: "POLAND", stance: "ESTABLISHMENT", lang: "PL", type: "政经与法律严肃大报", url: "https://www.rp.pl", desc: "中间偏右、亲市场经济与法治建制派大报，波兰商界与法律界核心信源。" },
+            { name: "Visegrad Insight", city: "Warsaw", country: "波兰/V4", region: "V4", stance: "LIBERAL", lang: "EN", type: "区域智库政论平台", url: "https://visegradinsight.eu", desc: "总部位于华沙的欧洲智库平台，专注中东欧与欧盟主流融合及安全战略分析。" },
+            { name: "Radio Prague International", city: "Prague", country: "捷克", region: "V4", stance: "SECURITY", lang: "EN", type: "国家国际广播新闻网", url: "https://english.radio.cz", desc: "捷克公共广播电台对外英文频道，遵循法定公共服务中立与亲西方安全框架。" },
+            { name: "Seznam Zprávy", city: "Prague", country: "捷克", region: "V4", stance: "ESTABLISHMENT", lang: "CS", type: "本土科技巨头新闻网", url: "https://www.seznamzpravy.cz", desc: "捷克本土搜索引擎巨头旗下平台，独立调查与亲自由市场监管立场鲜明。" },
+            { name: "The Slovak Spectator", city: "Bratislava", country: "斯洛伐克", region: "V4", stance: "LIBERAL", lang: "EN", type: "英文权威新闻周报网", url: "https://spectator.sme.sk", desc: "斯洛伐克主流亲欧自由派英文媒体，持续监督菲佐执政联盟的司法与媒体改革。" },
+            { name: "Telex.hu", city: "Budapest", country: "匈牙利", region: "V4", stance: "LIBERAL", lang: "HU/EN", type: "独立众筹调查门户", url: "https://telex.hu/english", desc: "由原独立记者众筹创办，匈牙利最具代表性的独立调查媒体，长期监督青民盟政府。" },
+            { name: "Hungary Today", city: "Budapest", country: "匈牙利", region: "V4", stance: "OFFICIAL", lang: "EN", type: "亲政府英文资讯网", url: "https://hungarytoday.hu", desc: "由亲官方基金会运营，用英文阐释欧尔班政府的主权主义、对欧及务实外交立场。" },
+            { name: "LRT English", city: "Vilnius", country: "立陶宛", region: "BALTIC", stance: "SECURITY", lang: "EN", type: "国家公共广播英文网", url: "https://www.lrt.lt/en/news-in-english", desc: "立陶宛国家公共广播英文频道，内政独立，对俄安全防务与北约议题立场坚定。" },
+            { name: "LSM English", city: "Riga", country: "拉脱维亚", region: "BALTIC", stance: "SECURITY", lang: "EN", type: "国家公共广播英文网", url: "https://eng.lsm.lv", desc: "拉脱维亚公共广播全英文新闻平台，代表波罗的海跨党派安全与欧盟融合共识。" },
+            { name: "ERR News", city: "Tallinn", country: "爱沙尼亚", region: "BALTIC", stance: "SECURITY", lang: "EN", type: "国家公共广播英文网", url: "https://news.err.ee", desc: "爱沙尼亚公共广播英文站，聚焦数字治理、网络安全与波罗的海防务态势。" },
+            { name: "Romania Insider", city: "Bucharest", country: "罗马尼亚", region: "BALKANS", stance: "ESTABLISHMENT", lang: "EN", type: "东南欧商业英文门户", url: "https://www.romania-insider.com", desc: "罗马尼亚阅读量最高的英文商业新闻网，侧重外商投资、基建与黑海能源市场。" },
+            { name: "Balkan Insight (BIRN)", city: "Sarajevo", country: "波黑/巴尔干", region: "BALKANS", stance: "LIBERAL", lang: "EN", type: "巴尔干调查报道网络", url: "https://balkaninsight.com", desc: "欧美发展署与公益基金资助的调查新闻网，聚焦西巴尔干反腐败、法治与人权。" },
+            { name: "Emerging Europe", city: "Bucharest", country: "泛中东欧", region: "REGIONAL", stance: "ESTABLISHMENT", lang: "EN", type: "泛区域商业科技媒体", url: "https://emerging-europe.com", desc: "聚焦中东欧 23 国自由市场、外商直接投资（FDI）与科创生态的商业媒体。" }
+        ];
+
+        let NEWS_EVENTS = [
+            { id: "ev-1", city: "Warsaw", region: "POLAND", stance: "ESTABLISHMENT", category: "政治与欧盟", source: "Notes from Poland", time: "核心枢纽监测", title: "波兰加快推进中欧交通与电网互联互通战略规划", summary: "华沙方面围绕三海倡议（Three Seas Initiative）推进南北向铁路与能源走廊建设，强化波兰作为中东欧物流与能源调度中心的地位。", url: "https://notesfrompoland.com", isCustom: false },
+            { id: "ev-2", city: "Gdańsk", region: "POLAND", stance: "OFFICIAL", category: "经济与能源", source: "PAP (波兰通讯社)", time: "波罗的海门户", title: "格但斯克湾浮式液化天然气（FSRU）接收站项目进入关键建设阶段", summary: "该海上接收站建成后将大幅提升波兰及邻近中东欧内陆国家的天然气进口冗余与能源独立性。", url: "https://www.pap.pl/en", isCustom: false },
+            { id: "ev-3", city: "Rzeszów", region: "POLAND", stance: "OFFICIAL", category: "防务与安全", source: "TVP World", time: "东翼前沿枢纽", title: "热舒夫-亚西翁卡航空与铁路枢纽持续承担中东欧跨境物流中转重任", summary: "作为距离乌克兰边境最近的波兰核心物流节点，热舒夫在跨境人道物资与区域防空协调中处于战略核心。", url: "https://tvpworld.com", isCustom: false },
+            { id: "ev-4", city: "Kraków", region: "POLAND", stance: "ESTABLISHMENT", category: "科技与产业", source: "Rzeczpospolita", time: "南部科创中心", title: "克拉科夫商业服务与人工智能研发中心吸引多家跨国科技企业扩编", summary: "依托雅盖隆大学等高校人才储备，波兰南部正成为中东欧软件工程与金融科技研发高地。", url: "https://www.rp.pl", isCustom: false },
+            { id: "ev-5", city: "Prague", region: "V4", stance: "SECURITY", category: "政治与欧盟", source: "Radio Prague International", time: "V4 集团追踪", title: "捷克与波兰就中欧核电合作及跨境交通基础设施扩容展开双边磋商", summary: "布拉格与华沙在能源安全与欧洲工业竞争力议题上保持密切协调。", url: "https://english.radio.cz", isCustom: false },
+            { id: "ev-6", city: "Budapest", region: "V4", stance: "LIBERAL", category: "经济与产业", source: "Telex.hu", time: "多瑙河节点", title: "匈牙利东西向投资政策与电动汽车产业链布局引发中东欧经济界持续关注", summary: "布达佩斯及德布勒森周边动力电池与整车制造基地建设成为中东欧产业转型焦点。", url: "https://telex.hu/english", isCustom: false },
+            { id: "ev-7", city: "Vilnius", region: "BALTIC", stance: "SECURITY", category: "防务与安全", source: "LRT English", time: "波罗的海走廊", title: "波罗的海三国与波兰共同强化苏瓦乌基走廊周边防务与基础设施韧性", summary: "立陶宛与波兰深化边境联防与波罗的海铁路（Rail Baltica）项目施工协调。", url: "https://www.lrt.lt/en/news-in-english", isCustom: false },
+            { id: "ev-8", city: "Bucharest", region: "BALKANS", stance: "ESTABLISHMENT", category: "经济与能源", source: "Romania Insider", time: "黑海与东南欧", title: "罗马尼亚黑海深水天然气开发与黑海-波罗的海跨境通道建设提速", summary: "布加勒斯特正加快推进海王星深水气田项目，有望使罗马尼亚跃升为欧盟最大天然气生产国之一。", url: "https://www.romania-insider.com", isCustom: false },
+            { id: "ev-9", city: "Belgrade", region: "BALKANS", stance: "LIBERAL", category: "区域外交", source: "Balkan Insight (BIRN)", time: "西巴尔干动态", title: "西巴尔干区域一体化与欧盟增长计划资金分配成为贝尔格莱德政经焦点", summary: "巴尔干多国围绕跨境贸易便利化、能源互联与绿色转型展开新一轮区域对话。", url: "https://balkaninsight.com", isCustom: false }
+        ];
+
+        let mapEngine = 'leaflet';
+        let map;
+        let amapInfoWindow = null;
+        let cityMarkers = {};
+        let hubPolylinesLayer = null;
+        let amapPolylines = [];
+        let currentRegionFilter = "ALL";
+        let currentStanceFilter = "ALL";
+        let currentSidebarTab = "events";
+        let selectedCity = null;
+
+        function populateCityDatalist() {
+            const datalist = document.getElementById('ceeCitiesDatalist');
+            if (!datalist) return;
+            datalist.innerHTML = '';
+            Object.entries(CEE_CITIES).forEach(([en, info]) => {
+                const opt = document.createElement('option');
+                opt.value = `${en} (${info.cn} - ${info.country})`;
+                datalist.appendChild(opt);
+            });
+        }
+
+        function initLeafletFallbackMap() {
+            mapEngine = 'leaflet';
+            map = L.map('ceeMap', {
+                center: [51.6, 20.5],
+                zoom: 5,
+                zoomControl: false,
+                minZoom: 4,
+                maxZoom: 12
+            });
+
+            L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 19
+            }).addTo(map);
+
+            map.on('mousemove', function (e) {
+                const lat = e.latlng.lat.toFixed(4);
+                const lng = e.latlng.lng.toFixed(4);
+                document.getElementById('cursorCoords').textContent = `${lat}° N, ${lng}° E`;
+            });
+
+            renderCityMarkers();
+            drawPolandHubNetwork();
+        }
+
+        function drawPolandHubNetwork() {
+            const warsaw = CEE_CITIES["Warsaw"];
+            if (!warsaw) return;
+
+            if (mapEngine === 'amap') {
+                amapPolylines.forEach(line => map.remove(line));
+                amapPolylines = [];
+
+                Object.entries(CEE_CITIES).forEach(([cityKey, info]) => {
+                    if (cityKey === "Warsaw") return;
+                    const isMajorTarget = info.region === "POLAND" || ['Prague', 'Bratislava', 'Budapest', 'Bucharest', 'Sofia', 'Belgrade', 'Vilnius', 'Riga', 'Tallinn'].includes(cityKey);
+                    if (!isMajorTarget) return;
+
+                    const isPolandInternal = info.region === "POLAND";
+                    const polyline = new AMap.Polyline({
+                        path: [[warsaw.lng, warsaw.lat], [info.lng, info.lat]],
+                        strokeColor: isPolandInternal ? '#f43f5e' : '#38bdf8',
+                        strokeWeight: isPolandInternal ? 1.8 : 1.2,
+                        strokeOpacity: isPolandInternal ? 0.55 : 0.35,
+                        strokeStyle: isPolandInternal ? 'solid' : 'dashed',
+                        strokeDasharray: isPolandInternal ? undefined : [6, 6]
+                    });
+                    map.add(polyline);
+                    amapPolylines.push(polyline);
+                });
+            } else {
+                if (hubPolylinesLayer) map.removeLayer(hubPolylinesLayer);
+                hubPolylinesLayer = L.layerGroup().addTo(map);
+
+                Object.entries(CEE_CITIES).forEach(([cityKey, info]) => {
+                    if (cityKey === "Warsaw") return;
+                    const isMajorTarget = info.region === "POLAND" || ['Prague', 'Bratislava', 'Budapest', 'Bucharest', 'Sofia', 'Belgrade', 'Vilnius', 'Riga', 'Tallinn'].includes(cityKey);
+                    if (!isMajorTarget) return;
+
+                    const isPolandInternal = info.region === "POLAND";
+                    L.polyline([[warsaw.lat, warsaw.lng], [info.lat, info.lng]], {
+                        color: isPolandInternal ? '#f43f5e' : '#38bdf8',
+                        weight: isPolandInternal ? 1.8 : 1.1,
+                        opacity: isPolandInternal ? 0.45 : 0.25,
+                        dashArray: isPolandInternal ? null : '5, 6',
+                        interactive: false
+                    }).addTo(hubPolylinesLayer);
+                });
+            }
+        }
+
+        function toggleHubLines() {
+            const checked = document.getElementById('toggleLinesChk').checked;
+            if (checked) {
+                drawPolandHubNetwork();
+            } else {
+                if (mapEngine === 'amap') {
+                    amapPolylines.forEach(line => map.remove(line));
+                    amapPolylines = [];
+                } else if (hubPolylinesLayer) {
+                    map.removeLayer(hubPolylinesLayer);
+                }
+            }
+        }
+
+        window.onload = function () {
+            populateCityDatalist();
+
+            // 加载本地浏览器保存的自定义新闻落点
+            try {
+                const savedPinsRaw = localStorage.getItem(LOCAL_PINS_STORAGE_KEY);
+                if (savedPinsRaw) {
+                    const savedPins = JSON.parse(savedPinsRaw);
+                    if (Array.isArray(savedPins) && savedPins.length > 0) {
+                        NEWS_EVENTS = [...savedPins, ...NEWS_EVENTS];
+                    }
+                }
+            } catch (e) {}
+
+            // 优先读取本地修改过的密钥，否则直接使用内置个人高德密钥
+            let activeKey = PRESET_AMAP_KEY.trim();
+            let activeSecret = PRESET_AMAP_SECRET.trim();
+            try {
+                const cachedKey = localStorage.getItem('CEE_AMAP_KEY');
+                const cachedSecret = localStorage.getItem('CEE_AMAP_SECRET');
+                if (cachedKey && cachedSecret) {
+                    activeKey = cachedKey;
+                    activeSecret = cachedSecret;
+                }
+            } catch (e) {}
+
+            if (activeKey && activeSecret) {
+                updateAmapUiStatus(true);
+                bootAmapEngine(activeKey, activeSecret);
+            } else {
+                updateAmapUiStatus(false);
+                initLeafletFallbackMap();
+            }
+            applyFilters();
+        };
+
+        function downloadConfiguredHtml() {
+            const keyInput = document.getElementById('amapKeyInput').value.trim() || PRESET_AMAP_KEY;
+            const secretInput = document.getElementById('amapSecretInput').value.trim() || PRESET_AMAP_SECRET;
+
+            let htmlSource = document.documentElement.outerHTML;
+            htmlSource = htmlSource.replace(/const PRESET_AMAP_KEY = ".*?";/, `const PRESET_AMAP_KEY = "${keyInput}";`);
+            htmlSource = htmlSource.replace(/const PRESET_AMAP_SECRET = ".*?";/, `const PRESET_AMAP_SECRET = "${secretInput}";`);
+
+            const blob = new Blob(["<!DOCTYPE html>\n" + htmlSource], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "cee_news_amap_console.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function updateAmapUiStatus(isConfigured) {
+            const btn = document.getElementById('amapConfigBtn');
+            const label = document.getElementById('amapBtnLabel');
+            const notice = document.getElementById('amapBannerNotice');
+            if (isConfigured) {
+                btn.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/50 transition";
+                label.textContent = "高德地图已启用";
+                if (notice) notice.classList.add('hidden');
+            } else {
+                btn.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 shadow-sm transition";
+                label.textContent = "填入高德 API Key";
+                if (notice) notice.classList.remove('hidden');
+            }
+        }
+
+        function openAmapModal() {
+            let currentKey = PRESET_AMAP_KEY;
+            let currentSecret = PRESET_AMAP_SECRET;
+            try {
+                currentKey = localStorage.getItem('CEE_AMAP_KEY') || PRESET_AMAP_KEY;
+                currentSecret = localStorage.getItem('CEE_AMAP_SECRET') || PRESET_AMAP_SECRET;
+            } catch (e) {}
+            document.getElementById('amapKeyInput').value = currentKey;
+            document.getElementById('amapSecretInput').value = currentSecret;
+            document.getElementById('amapModal').classList.remove('hidden');
+            document.getElementById('amapKeyInput').focus();
+        }
+
+        function closeAmapModal() {
+            document.getElementById('amapModal').classList.add('hidden');
+        }
+
+        function saveAmapConfig(e) {
+            e.preventDefault();
+            const key = document.getElementById('amapKeyInput').value.trim();
+            const secret = document.getElementById('amapSecretInput').value.trim();
+            if (!key || !secret) return;
+
+            try {
+                localStorage.setItem('CEE_AMAP_KEY', key);
+                localStorage.setItem('CEE_AMAP_SECRET', secret);
+            } catch (err) {}
+            closeAmapModal();
+            
+            const notice = document.getElementById('amapBannerNotice');
+            const bannerText = document.getElementById('amapBannerText');
+            if (notice && bannerText) {
+                notice.classList.remove('hidden');
+                bannerText.textContent = "正在连接高德地图 JS API 2.0...";
+            }
+            bootAmapEngine(key, secret);
+        }
+
+        function clearAmapConfig() {
+            try {
+                localStorage.removeItem('CEE_AMAP_KEY');
+                localStorage.removeItem('CEE_AMAP_SECRET');
+            } catch (err) {}
+            closeAmapModal();
+            updateAmapUiStatus(false);
+            destroyCurrentMap();
+            initLeafletFallbackMap();
+        }
+
+        function destroyCurrentMap() {
+            if (!map) return;
+            try {
+                if (mapEngine === 'leaflet' && typeof map.remove === 'function') map.remove();
+                else if (mapEngine === 'amap' && typeof map.destroy === 'function') map.destroy();
+            } catch (e) {}
+            map = null;
+            cityMarkers = {};
+            amapPolylines = [];
+            hubPolylinesLayer = null;
+            document.getElementById('ceeMap').innerHTML = '';
+        }
+
+        function bootAmapEngine(key, secret) {
+            window._AMapSecurityConfig = { securityJsCode: secret };
+
+            const oldScript = document.getElementById('amap-sdk-script');
+            if (oldScript) {
+                oldScript.remove();
+                delete window.AMap;
+            }
+
+            const script = document.createElement('script');
+            script.id = 'amap-sdk-script';
+            script.src = `https://webapi.amap.com/maps?v=2.0&key=${encodeURIComponent(key)}`;
+            script.onload = function () {
+                if (window.AMap) {
+                    destroyCurrentMap();
+                    initAmapInstance();
+                } else {
+                    showAmapError("高德 SDK 加载异常，请检查 Key 是否为「Web端(JS API)」类型");
+                }
+            };
+            script.onerror = function () {
+                showAmapError("网络无法访问 webapi.amap.com 或 Key 被拦截");
+            };
+            document.head.appendChild(script);
+        }
+
+        function showAmapError(msg) {
+            updateAmapUiStatus(false);
+            const notice = document.getElementById('amapBannerNotice');
+            const bannerText = document.getElementById('amapBannerText');
+            if (notice && bannerText) {
+                notice.classList.remove('hidden');
+                bannerText.innerHTML = `<span class="text-rose-400 font-semibold">${msg}</span>`;
+            }
+            if (!map) initLeafletFallbackMap();
+        }
+
+        function initAmapInstance() {
+            try {
+                mapEngine = 'amap';
+                map = new AMap.Map('ceeMap', {
+                    viewMode: '2D',
+                    zoom: 5,
+                    center: [20.5, 51.6],
+                    mapStyle: 'amap://styles/dark',
+                    lang: 'zh_cn'
+                });
+
+                map.on('complete', function () {
+                    updateAmapUiStatus(true);
+                    const statusText = document.getElementById('statusIndicator');
+                    if (statusText) {
+                        statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>高德地图 JS API 2.0 已连接 (中心: 华沙)</span>`;
+                    }
+                });
+
+                amapInfoWindow = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -14) });
+
+                map.on('mousemove', function (e) {
+                    const lat = e.lnglat.getLat().toFixed(4);
+                    const lng = e.lnglat.getLng().toFixed(4);
+                    document.getElementById('cursorCoords').textContent = `${lat}° N, ${lng}° E`;
+                });
+
+                renderCityMarkers();
+                drawPolandHubNetwork();
+                updateAmapUiStatus(true);
+            } catch (err) {
+                showAmapError("高德初始化失败: " + err.message);
+            }
+        }
+
+        function renderCityMarkers() {
+            if (!map) return;
+            if (mapEngine === 'amap') Object.values(cityMarkers).forEach(m => map.remove(m));
+            else Object.values(cityMarkers).forEach(m => map.removeLayer(m));
+            cityMarkers = {};
+
+            const activeCities = new Set([
+                ...Object.keys(CEE_CITIES).filter(c => CEE_CITIES[c].region === 'POLAND' || ['Prague', 'Bratislava', 'Budapest', 'Bucharest', 'Sofia', 'Belgrade', 'Sarajevo', 'Vilnius', 'Riga', 'Tallinn', 'Zagreb', 'Chișinău'].includes(c)),
+                ...NEWS_EVENTS.map(e => e.city)
+            ]);
+
+            activeCities.forEach(cityKey => {
+                const info = CEE_CITIES[cityKey];
+                if (!info) return;
+
+                const hasCustom = NEWS_EVENTS.some(e => e.city === cityKey && e.isCustom);
+                let markerClass = 'node-cee';
+                if (info.isHub) markerClass = 'hub-warsaw';
+                else if (hasCustom) markerClass = 'node-custom';
+                else if (info.region === 'POLAND') markerClass = 'node-poland';
+
+                const showLabel = info.isHub || ['Gdańsk', 'Kraków', 'Wrocław', 'Rzeszów', 'Prague', 'Bratislava', 'Budapest', 'Bucharest', 'Sofia', 'Belgrade', 'Vilnius', 'Riga', 'Tallinn'].includes(cityKey) || hasCustom;
+
+                const iconHtml = `
+                    <div class="radar-marker ${markerClass}">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        ${showLabel ? `<span class="city-label-tag">${info.cn}</span>` : ''}
+                    </div>
+                `;
+
+                if (mapEngine === 'amap') {
+                    const marker = new AMap.Marker({
+                        position: [info.lng, info.lat],
+                        content: iconHtml,
+                        offset: new AMap.Pixel(-12, -12)
+                    });
+                    marker.on('click', () => selectCityOnMap(cityKey));
+                    map.add(marker);
+                    cityMarkers[cityKey] = marker;
+                } else {
+                    const customIcon = L.divIcon({
+                        html: iconHtml,
+                        className: 'custom-div-icon',
+                        iconSize: [24, 24],
+                        iconAnchor: [12, 12]
+                    });
+
+                    const marker = L.marker([info.lat, info.lng], { icon: customIcon }).addTo(map);
+                    marker.on('click', () => selectCityOnMap(cityKey));
+                    cityMarkers[cityKey] = marker;
+                }
+            });
+        }
+
+        function buildCityPopupHtml(cityKey) {
+            const info = CEE_CITIES[cityKey];
+            const cityEvents = NEWS_EVENTS.filter(e => e.city === cityKey);
+            const cityOutlets = MEDIA_OUTLETS.filter(o => o.city === cityKey);
+            const googleNewsQuery = encodeURIComponent(`${cityKey} ${info.country} news`);
+
+            let outletsHtml = '';
+            if (cityOutlets.length > 0) {
+                outletsHtml = `
+                    <div class="mt-2.5 pt-2 border-t border-slate-700/80">
+                        <div class="text-[10px] font-mono uppercase text-slate-400 mb-1">驻地权威信源直达（含阵营属性）：</div>
+                        <div class="flex flex-col gap-1">
+                            ${cityOutlets.map(o => {
+                                const st = STANCE_META[o.stance] || STANCE_META.ESTABLISHMENT;
+                                return `
+                                <a href="${o.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-slate-800/90 hover:bg-rose-600/30 border border-slate-700 hover:border-rose-500 text-[11px] text-sky-300 hover:text-white transition">
+                                    <span class="font-medium truncate">${o.name} ↗</span>
+                                    <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 ${st.badgeClass}">${st.short}</span>
+                                </a>
+                            `}).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            let latestHeadlineHtml = '';
+            if (cityEvents.length > 0) {
+                latestHeadlineHtml = `
+                    <div class="mt-2 bg-slate-950/90 border border-slate-800 rounded-lg p-2">
+                        <div class="text-[10px] text-rose-400 font-semibold mb-0.5">最新关联动态 (${cityEvents.length}条)：</div>
+                        <div class="text-xs text-slate-200 leading-snug font-medium">${cityEvents[0].title}</div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="min-w-[230px] max-w-[280px] p-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${info.region === 'POLAND' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">
+                            ${info.country} · ${cityKey}
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-400">${info.lat.toFixed(2)}°N</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-white mt-1.5">${info.cn} (${cityKey})</h4>
+                    <p class="text-[11px] text-slate-400 mt-0.5">${info.role}</p>
+                    ${latestHeadlineHtml}
+                    ${outletsHtml}
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                        <a href="https://news.google.com/search?q=${googleNewsQuery}&hl=en-US" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-medium">
+                            检索该城实时英媒报道 ↗
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectCityOnMap(cityKey, openPopup = true) {
+            const info = CEE_CITIES[cityKey];
+            if (!info) return;
+
+            selectedCity = cityKey;
+
+            const banner = document.getElementById('activeCityBanner');
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+            document.getElementById('activeCityName').textContent = `${info.cn} (${cityKey})`;
+
+            const targetZoom = info.isHub ? 6 : 7;
+
+            if (mapEngine === 'amap') {
+                if (openPopup && amapInfoWindow) {
+                    amapInfoWindow.setContent(buildCityPopupHtml(cityKey));
+                    amapInfoWindow.open(map, [info.lng, info.lat]);
+                }
+                const latOffset = openPopup ? 0.65 : 0;
+                map.setZoomAndCenter(targetZoom, [info.lng, info.lat + latOffset], false, 600);
+            } else {
+                if (openPopup && cityMarkers[cityKey]) {
+                    cityMarkers[cityKey].bindPopup(buildCityPopupHtml(cityKey), { autoPan: false }).openPopup();
+                }
+                const latOffset = openPopup ? (targetZoom === 6 ? 1.1 : 0.65) : 0;
+                map.flyTo([info.lat + latOffset, info.lng], targetZoom, { duration: 0.9 });
+            }
+
+            applyFilters();
+        }
+
+        function clearCitySelection() {
+            selectedCity = null;
+            const banner = document.getElementById('activeCityBanner');
+            banner.classList.add('hidden');
+            banner.classList.remove('flex');
+            if (mapEngine === 'amap') {
+                if (amapInfoWindow) amapInfoWindow.close();
+            } else if (map) {
+                map.closePopup();
+            }
+            applyFilters();
+        }
+
+        function resetMapToWarsaw() {
+            clearCitySelection();
+            if (!map) return;
+            if (mapEngine === 'amap') map.setZoomAndCenter(6, [21.0122, 52.2297], false, 600);
+            else map.flyTo([52.2297, 21.0122], 6, { duration: 0.9 });
+        }
+
+        const REGION_VIEWPORTS = {
+            POLAND:   { lat: 52.05, lng: 19.35, zoom: 6 },
+            V4:       { lat: 49.75, lng: 18.20, zoom: 6 },
+            BALTIC:   { lat: 56.95, lng: 24.55, zoom: 6 },
+            BALKANS:  { lat: 44.60, lng: 22.30, zoom: 6 },
+            REGIONAL: { lat: 50.80, lng: 22.50, zoom: 5 },
+            ALL:      { lat: 51.60, lng: 20.50, zoom: 5 }
+        };
+
+        function centerMapToRegion(regionKey) {
+            const vp = REGION_VIEWPORTS[regionKey] || REGION_VIEWPORTS.ALL;
+            if (!map) return;
+            if (mapEngine === 'amap') map.setZoomAndCenter(vp.zoom, [vp.lng, vp.lat], false, 600);
+            else map.flyTo([vp.lat, vp.lng], vp.zoom, { duration: 0.9 });
+        }
+
+        function flyToPreset(preset) {
+            const mapKey = preset === 'poland' ? 'POLAND'
+                         : preset === 'v4' ? 'V4'
+                         : preset === 'baltic' ? 'BALTIC'
+                         : preset === 'balkans' ? 'BALKANS'
+                         : 'ALL';
+            setRegionFilter(mapKey, true);
+        }
+
+        function setRegionFilter(region, shouldCenterMap = true) {
+            currentRegionFilter = region;
+            document.querySelectorAll('.region-pill').forEach(btn => {
+                if (btn.dataset.region === region) {
+                    btn.className = "region-pill active px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap bg-rose-600 text-white";
+                } else {
+                    btn.className = "region-pill px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750";
+                }
+            });
+
+            if (shouldCenterMap) {
+                clearCitySelection();
+                centerMapToRegion(region);
+            } else {
+                applyFilters();
+            }
+        }
+
+        function setStanceFilter(stance) {
+            currentStanceFilter = stance;
+            const colorMap = {
+                ALL: "bg-indigo-600 text-white",
+                OFFICIAL: "bg-amber-500 text-slate-950 font-semibold",
+                LIBERAL: "bg-sky-500 text-slate-950 font-semibold",
+                ESTABLISHMENT: "bg-emerald-500 text-slate-950 font-semibold",
+                SECURITY: "bg-purple-500 text-white font-semibold"
+            };
+            const inactiveTextMap = {
+                ALL: "text-slate-300",
+                OFFICIAL: "text-amber-300",
+                LIBERAL: "text-sky-300",
+                ESTABLISHMENT: "text-emerald-300",
+                SECURITY: "text-purple-300"
+            };
+            document.querySelectorAll('.stance-pill').forEach(btn => {
+                const st = btn.dataset.stance;
+                if (st === stance) {
+                    btn.className = `stance-pill active px-2 py-1 rounded-md text-[10px] whitespace-nowrap transition ${colorMap[st]}`;
+                } else {
+                    btn.className = `stance-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 hover:bg-slate-750 transition ${inactiveTextMap[st]}`;
+                }
+            });
+            applyFilters();
+        }
+
+        function switchSidebarTab(tab) {
+            currentSidebarTab = tab;
+            const tabEv = document.getElementById('tabEvents');
+            const tabOut = document.getElementById('tabOutlets');
+
+            if (tab === 'events') {
+                tabEv.className = "py-1 rounded-md text-xs font-semibold bg-slate-800 text-white shadow-sm transition";
+                tabOut.className = "py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition";
+            } else {
+                tabOut.className = "py-1 rounded-md text-xs font-semibold bg-slate-800 text-white shadow-sm transition";
+                tabEv.className = "py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition";
+            }
+            applyFilters();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            clearCitySelection();
+            setRegionFilter('ALL', true);
+            setStanceFilter('ALL');
+        }
+
+        function applyFilters() {
+            const rawQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (rawQuery.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+
+            const filteredEvents = NEWS_EVENTS.filter(ev => {
+                const cityInfo = CEE_CITIES[ev.city] || { cn: '', country: '' };
+                const stanceInfo = STANCE_META[ev.stance] || { label: '', short: '' };
+                if (selectedCity && ev.city !== selectedCity) return false;
+                if (currentRegionFilter !== 'ALL' && ev.region !== currentRegionFilter) return false;
+                if (currentStanceFilter !== 'ALL' && ev.stance !== currentStanceFilter) return false;
+                if (rawQuery) {
+                    const haystack = `${ev.title} ${ev.summary} ${ev.city} ${cityInfo.cn} ${cityInfo.country} ${ev.source} ${ev.category} ${stanceInfo.short}`.toLowerCase();
+                    if (!haystack.includes(rawQuery)) return false;
+                }
+                return true;
+            });
+
+            const filteredOutlets = MEDIA_OUTLETS.filter(out => {
+                const cityInfo = CEE_CITIES[out.city] || { cn: '' };
+                const stanceInfo = STANCE_META[out.stance] || { label: '', short: '' };
+                if (selectedCity && out.city !== selectedCity) return false;
+                if (currentRegionFilter !== 'ALL' && out.region !== currentRegionFilter) return false;
+                if (currentStanceFilter !== 'ALL' && out.stance !== currentStanceFilter) return false;
+                if (rawQuery) {
+                    const haystack = `${out.name} ${out.desc} ${out.city} ${cityInfo.cn} ${out.country} ${out.type} ${out.lang} ${stanceInfo.short}`.toLowerCase();
+                    if (!haystack.includes(rawQuery)) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('eventCountBadge').textContent = filteredEvents.length;
+            document.getElementById('outletCountBadge').textContent = filteredOutlets.length;
+
+            const container = document.getElementById('sidebarListContainer');
+            container.innerHTML = '';
+
+            if (currentSidebarTab === 'events') renderEventsList(container, filteredEvents);
+            else renderOutletsList(container, filteredOutlets);
+        }
+
+        function renderEventsList(container, events) {
+            if (events.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 border border-dashed border-slate-800 rounded-xl">
+                        <p class="text-xs text-slate-400">当前筛选条件下暂无已标注事件</p>
+                        <button onclick="openPinModal()" class="mt-3 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-medium transition">
+                            + 手动添加该地新闻落点
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            events.forEach(ev => {
+                const cityInfo = CEE_CITIES[ev.city] || { cn: ev.city, country: '' };
+                const stanceInfo = STANCE_META[ev.stance] || STANCE_META.ESTABLISHMENT;
+                const isPoland = ev.region === 'POLAND';
+                const badgeStyle = ev.isCustom
+                    ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                    : (isPoland ? 'bg-rose-500/15 text-rose-300 border-rose-500/30' : 'bg-sky-500/15 text-sky-300 border-sky-500/30');
+
+                const card = document.createElement('div');
+                card.className = "group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer";
+                card.onclick = () => selectCityOnMap(ev.city, true);
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${badgeStyle}">
+                            📍 ${cityInfo.cn} · ${ev.city}
+                        </span>
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] border ${stanceInfo.badgeClass}" title="${stanceInfo.hint}">
+                            ${stanceInfo.label}
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        ${ev.title}
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        ${ev.summary}
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                        <span class="text-slate-400 font-medium">信源: <span class="text-slate-300">${ev.source}</span></span>
+                        <a href="${ev.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-sky-400 hover:text-sky-300 font-medium inline-flex items-center gap-0.5">
+                            <span>访问平台</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderOutletsList(container, outlets) {
+            if (outlets.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-xs text-slate-400">
+                        未找到匹配的新闻平台，请尝试切换区域或阵营筛选。
+                    </div>
+                `;
+                return;
+            }
+
+            outlets.forEach(out => {
+                const cityInfo = CEE_CITIES[out.city] || { cn: out.city };
+                const stanceInfo = STANCE_META[out.stance] || STANCE_META.ESTABLISHMENT;
+                const isPoland = out.region === 'POLAND';
+                const card = document.createElement('div');
+                card.className = "group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-sky-500/40 rounded-xl p-3 transition cursor-pointer";
+                card.onclick = () => selectCityOnMap(out.city, true);
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <h3 class="text-xs sm:text-[13px] font-bold text-white group-hover:text-sky-300 transition">${out.name}</h3>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-mono ${isPoland ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-300'}">
+                                    ${out.lang}
+                                </span>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] border ${stanceInfo.badgeClass}" title="${stanceInfo.hint}">
+                                    ${stanceInfo.label}
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-mono mt-1">
+                                驻地: ${cityInfo.cn} (${out.city}) · ${out.type}
+                            </div>
+                        </div>
+                        <a href="${out.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-[11px] font-medium transition">
+                            官网 ↗
+                        </a>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                        ${out.desc}
+                    </p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openPinModal() {
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            document.getElementById('pinModal').classList.remove('hidden');
+            document.getElementById('pinCityInput').focus();
+        }
+
+        function closePinModal() {
+            document.getElementById('pinModal').classList.add('hidden');
+        }
+
+        function resolveCityKey(inputStr) {
+            const clean = inputStr.split('(')[0].trim();
+            if (CEE_CITIES[clean]) return clean;
+            const lower = clean.toLowerCase();
+            if (CN_TO_EN_CITY[lower]) return CN_TO_EN_CITY[lower];
+            if (CN_TO_EN_CITY[clean]) return CN_TO_EN_CITY[clean];
+
+            for (const [en, info] of Object.entries(CEE_CITIES)) {
+                if (en.toLowerCase().includes(lower) || info.cn.includes(clean)) {
+                    return en;
+                }
+            }
+            return null;
+        }
+
+        function handleAddCustomPin(e) {
+            e.preventDefault();
+            const cityRaw = document.getElementById('pinCityInput').value;
+            const title = document.getElementById('pinTitleInput').value.trim();
+            const source = document.getElementById('pinSourceInput').value.trim() || "自定义信源";
+            const category = document.getElementById('pinCategoryInput').value;
+            const url = document.getElementById('pinUrlInput').value.trim() || `https://news.google.com/search?q=${encodeURIComponent(title)}`;
+
+            const matchedCityKey = resolveCityKey(cityRaw);
+            const errBox = document.getElementById('pinErrorMsg');
+
+            if (!matchedCityKey) {
+                errBox.textContent = `暂未识别城市 "${cityRaw}"。请从下拉候选列表中选择（如 Warsaw, Gdańsk, Kraków, Prague, Bucharest 等）。`;
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const cityInfo = CEE_CITIES[matchedCityKey];
+            const matchedOutlet = MEDIA_OUTLETS.find(o => o.name.toLowerCase().includes(source.toLowerCase()));
+            const newEvent = {
+                id: "custom-" + Date.now(),
+                city: matchedCityKey,
+                region: cityInfo.region,
+                stance: matchedOutlet ? matchedOutlet.stance : "ESTABLISHMENT",
+                category: category,
+                source: source,
+                time: "本地自定义标注",
+                title: title,
+                summary: `手动定位至 ${cityInfo.cn} (${matchedCityKey}) 的实时新闻追踪节点。`,
+                url: url,
+                isCustom: true
+            };
+
+            NEWS_EVENTS.unshift(newEvent);
+
+            // 同步保存到本地浏览器 localStorage
+            try {
+                const customOnly = NEWS_EVENTS.filter(ev => ev.isCustom);
+                localStorage.setItem(LOCAL_PINS_STORAGE_KEY, JSON.stringify(customOnly));
+            } catch (err) {}
+
+            closePinModal();
+            document.getElementById('customPinForm').reset();
+
+            renderCityMarkers();
+            switchSidebarTab('events');
+            selectCityOnMap(matchedCityKey, true);
+        }
+
+        async function fetchLiveRssFeeds() {
+            const btn = document.getElementById('liveRssBtn');
+            const icon = document.getElementById('rssSpinIcon');
+            const statusText = document.getElementById('statusIndicator');
+
+            icon.classList.add('animate-spin');
+            btn.disabled = true;
+            statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span><span>正在拉取 Notes from Poland / LRT 实时源...</span>`;
+
+            const feedsToTry = [
+                { rssUrl: "https://notesfrompoland.com/feed/", defaultCity: "Warsaw", sourceName: "Notes from Poland", region: "POLAND", stance: "ESTABLISHMENT" },
+                { rssUrl: "https://www.lrt.lt/en/news-in-english?rss", defaultCity: "Vilnius", sourceName: "LRT English", region: "BALTIC", stance: "SECURITY" }
+            ];
+
+            let fetchedCount = 0;
+
+            for (const feed of feedsToTry) {
+                try {
+                    const apiEndpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.rssUrl)}`;
+                    const res = await fetch(apiEndpoint);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    if (data.status === 'ok' && Array.isArray(data.items)) {
+                        data.items.slice(0, 3).forEach((item, idx) => {
+                            let detectedCity = feed.defaultCity;
+                            for (const cityEn of Object.keys(CEE_CITIES)) {
+                                if (item.title && item.title.includes(cityEn)) {
+                                    detectedCity = cityEn;
+                                    break;
+                                }
+                            }
+                            const cityObj = CEE_CITIES[detectedCity];
+                            const exists = NEWS_EVENTS.some(e => e.title === item.title);
+                            if (!exists && item.title) {
+                                NEWS_EVENTS.unshift({
+                                    id: `rss-${Date.now()}-${idx}`,
+                                    city: detectedCity,
+                                    region: cityObj ? cityObj.region : feed.region,
+                                    stance: feed.stance,
+                                    category: "实时电讯",
+                                    source: feed.sourceName,
+                                    time: item.pubDate ? item.pubDate.slice(0, 16) : "实时更新",
+                                    title: item.title,
+                                    summary: (item.description || "").replace(/<[^>]*>?/gm, '').slice(0, 110) + "...",
+                                    url: item.link,
+                                    isCustom: false
+                                });
+                                fetchedCount++;
+                            }
+                        });
+                    }
+                } catch (err) {}
+            }
+
+            icon.classList.remove('animate-spin');
+            btn.disabled = false;
+
+            if (fetchedCount > 0) {
+                renderCityMarkers();
+                applyFilters();
+                statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>成功同步 ${fetchedCount} 条实时英文报道</span>`;
+            } else {
+                statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>已就绪 (点击城市可直接检索实时报道)</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
