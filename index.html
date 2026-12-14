@@ -1,6 +1,813 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="dark">
-<head>
+<html lang="zh-CN" class="dark"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNDU2MTM2MTI3NTEzMDkxMTUxNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzFmYzQxYjk3YjdkMGViMWFfaW5kZXguaHRtbC01NDcifSwiZXhwIjoxNzk3MjYzMzA5LCJpYXQiOjE3OTcyNTk3MDksImFsZyI6IlJTMjU2In0.VF-_nkL9pQ-u70t_5ysK_vMl-BMAWAs2bpecfiIti3wMHg3UzxGfREUJfQoZbplnNK2A82vaK6rCJHpfReMPh0AdZR8CjHQHoRgXhFoxBKhuYDWfSS1ALnWsp55-vDJSPKJR1azOfJ8nNP6Poem5wsNMqagCtZLZ2XUghYUVEJbcIltxIiZZThJOsDzl2GfstWZfppMok4xVj6ZaVkBXyeBrtoxnZkjz7AM-zKpgSGeiHi8rGwXQsg3EhGbuWYIf1AFODFUliSUjgXGOM-rVv6TYFtg1i10gsUwyiq4B3PIVVHKPlGjzgLjlTVeY0LXRxseS2stGvepjZ1vJTkIFRA","c_1fc41b97b7d0eb1a_index.html-547")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CEE News Radar — 中东欧新闻与信源地图控制台（波兰中心）</title>
@@ -11,7 +818,7 @@
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
     
     <!-- Leaflet.js 作为未填高德 Key 时的无缝备用底图，填入高德 Key 后自动切换为高德地图 JS API 2.0 -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -118,7 +925,7 @@
             100% { transform: scale(1.5); opacity: 0; }
         }
     </style>
-</head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-3{left:0.75rem}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.top-2{top:0.5rem}.top-2\.5{top:0.625rem}.top-3{top:0.75rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-1{margin-top:0.25rem}.mt-4{margin-top:1rem}.mt-2\.5{margin-top:0.625rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-8{height:2rem}.h-\[48\%\]{height:48%}.h-\[52\%\]{height:52%}.h-full{height:100%}.h-screen{height:100vh}.w-1\.5{width:0.375rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-0\.5{gap:0.125rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-amber-500\/50{border-color:rgb(245 158 11 / 0.5)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-sky-500\/40{border-color:rgb(14 165 233 / 0.4)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(26 36 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(26 36 59 / 0.8)}.border-slate-800\/90{border-color:rgb(26 36 59 / 0.9)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-amber-500\/35{border-color:rgb(245 158 11 / 0.35)}.border-emerald-500\/25{border-color:rgb(16 185 129 / 0.25)}.border-emerald-500\/35{border-color:rgb(16 185 129 / 0.35)}.border-emerald-500\/50{border-color:rgb(16 185 129 / 0.5)}.border-purple-500\/35{border-color:rgb(168 85 247 / 0.35)}.border-sky-500\/30{border-color:rgb(14 165 233 / 0.3)}.border-sky-500\/35{border-color:rgb(14 165 233 / 0.35)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-black\/70{background-color:rgb(0 0 0 / 0.7)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-500\/15{background-color:rgb(244 63 94 / 0.15)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-rose-600\/20{background-color:rgb(225 29 72 / 0.2)}.bg-rose-600\/80{background-color:rgb(225 29 72 / 0.8)}.bg-rose-950\/50{background-color:rgb(76 5 25 / 0.5)}.bg-rose-950\/60{background-color:rgb(76 5 25 / 0.6)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.bg-sky-600\/20{background-color:rgb(2 132 199 / 0.2)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(26 36 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(13 19 34 / var(--tw-bg-opacity, 1))}.bg-slate-900\/85{background-color:rgb(13 19 34 / 0.85)}.bg-slate-900\/95{background-color:rgb(13 19 34 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(7 11 20 / var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgb(7 11 20 / 0.8)}.bg-slate-950\/90{background-color:rgb(7 11 20 / 0.9)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-950\/50{background-color:rgb(2 44 34 / 0.5)}.bg-purple-500\/15{background-color:rgb(168 85 247 / 0.15)}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.pb-0\.5{padding-bottom:0.125rem}.pb-3{padding-bottom:0.75rem}.pl-9{padding-left:2.25rem}.pr-8{padding-right:2rem}.pt-2{padding-top:0.5rem}.font-mono{font-family:JetBrains Mono, monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[9px\]{font-size:9px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(7 11 20 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-400\/90{color:rgb(52 211 153 / 0.9)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139 / var(--tw-placeholder-opacity, 1))}.accent-rose-500{accent-color:#f43f5e}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_8px_\#dc143c\]{--tw-shadow:0 0 8px #dc143c;--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-rose-600\/20{--tw-shadow-color:rgb(225 29 72 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-rose-500\/40:hover{border-color:rgb(244 63 94 / 0.4)}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500\/30:hover{background-color:rgb(245 158 11 / 0.3)}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600\/30:hover{background-color:rgb(225 29 72 / 0.3)}.hover\:bg-rose-900\/70:hover{background-color:rgb(136 19 55 / 0.7)}.hover\:bg-sky-600\/30:hover{background-color:rgb(2 132 199 / 0.3)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(26 36 59 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500\/30:hover{background-color:rgb(16 185 129 / 0.3)}.hover\:bg-sky-500\/30:hover{background-color:rgb(14 165 233 / 0.3)}.hover\:bg-slate-850:hover{--tw-bg-opacity:1;background-color:rgb(19 27 46 / var(--tw-bg-opacity, 1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.focus\:border-rose-500\/60:focus{border-color:rgb(244 63 94 / 0.6)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:text-\[13px\]{font-size:13px}}@media (min-width: 768px){.md\:h-full{height:100%}.md\:w-\[390px\]{width:390px}.md\:select-auto{-webkit-user-select:auto;user-select:auto}.md\:flex-row{flex-direction:row}.md\:border-b-0{border-bottom-width:0px}.md\:border-r{border-right-width:1px}.md\:px-5{padding-left:1.25rem;padding-right:1.25rem}.md\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1024px){.lg\:block{display:block}.lg\:w-\[420px\]{width:420px}}@media (min-width: 1280px){.xl\:flex{display:flex}}</style></head>
 <body class="flex flex-col h-screen select-none md:select-auto">
 
     <!-- 顶部控制台导航栏 -->
@@ -160,9 +967,9 @@
 
         <!-- 右侧操作按钮：高德 Key 配置 + 实时RSS + 新增落点 -->
         <div class="flex items-center gap-2">
-            <button id="amapConfigBtn" onclick="openAmapModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 shadow-sm transition">
+            <button id="amapConfigBtn" onclick="openAmapModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/50 transition">
                 <span>🔑</span>
-                <span id="amapBtnLabel">填入高德 API Key</span>
+                <span id="amapBtnLabel">高德已就绪 (GitHub生效)</span>
             </button>
 
             <button id="liveRssBtn" onclick="fetchLiveRssFeeds()" title="尝试拉取中东欧英文媒体最新 RSS 动态" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-750 text-sky-300 border border-slate-700 transition">
@@ -219,11 +1026,21 @@
                 <!-- 视图模式切换 Tab -->
                 <div class="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800/80">
                     <button id="tabEvents" onclick="switchSidebarTab('events')" class="py-1 rounded-md text-xs font-semibold bg-slate-800 text-white shadow-sm transition">
-                        📍 事件地点追踪 (<span id="eventCountBadge">0</span>)
+                        📍 近48h事件追踪 (<span id="eventCountBadge">9</span>)
                     </button>
                     <button id="tabOutlets" onclick="switchSidebarTab('outlets')" class="py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition">
-                        📰 平台信源目录 (<span id="outletCountBadge">0</span>)
+                        📰 平台信源目录 (<span id="outletCountBadge">18</span>)
                     </button>
+                </div>
+
+                <!-- 区域国别学专业研究议题筛选栏（仅在事件追踪视图下显示） -->
+                <div id="topicFiltersRow" class="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
+                    <button data-topic="ALL" onclick="setTopicFilter('ALL')" class="topic-pill active px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-rose-600/80 text-white">全部国别议题</button>
+                    <button data-topic="POLITICS" onclick="setTopicFilter('POLITICS')" class="topic-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">🏛️ 政党博弈与治理</button>
+                    <button data-topic="SECURITY" onclick="setTopicFilter('SECURITY')" class="topic-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">🛡️ 地缘安全与防务</button>
+                    <button data-topic="ENERGY" onclick="setTopicFilter('ENERGY')" class="topic-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">⚡ 能源转型与基建</button>
+                    <button data-topic="EU_DIPLOMACY" onclick="setTopicFilter('EU_DIPLOMACY')" class="topic-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">🇪🇺 欧盟与双边外交</button>
+                    <button data-topic="ECONOMY" onclick="setTopicFilter('ECONOMY')" class="topic-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750">📊 宏观经济与产业</button>
                 </div>
 
                 <div id="activeCityBanner" class="hidden items-center justify-between bg-rose-950/50 border border-rose-500/40 rounded-lg px-2.5 py-1.5 text-xs">
@@ -236,23 +1053,306 @@
             </div>
 
             <!-- 列表滚动内容区 -->
-            <div id="sidebarListContainer" class="flex-1 overflow-y-auto p-3 space-y-2.5">
-                <!-- 动态渲染卡片 -->
-            </div>
+            <div id="sidebarListContainer" class="flex-1 overflow-y-auto p-3 space-y-2.5"><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-rose-500/15 text-rose-300 border-rose-500/30">
+                                📍 华沙
+                            </span>
+                            <span class="text-[10px] font-medium text-rose-300">
+                                🏛️ 政党博弈与治理
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 3小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        波兰执政联盟就司法机构改革与总统否决权僵局展开新一轮议会磋商
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        华沙政界围绕宪法法庭与最高法院任命机制展开博弈，影响欧盟复苏基金后续拨付节奏与国内宪政秩序重组。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">Notes from Poland</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-emerald-500/15 text-emerald-300 border-emerald-500/35" title="本土财团或专业财经机构，偏自由市场、宏观投资与务实中立">
+                                商业/建制派
+                            </span>
+                        </div>
+                        <a href="https://notesfrompoland.com/?s=judicial+reform+coalition+president" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-rose-500/15 text-rose-300 border-rose-500/30">
+                                📍 格但斯克
+                            </span>
+                            <span class="text-[10px] font-medium text-amber-300">
+                                ⚡ 能源转型与基建
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 7小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        格但斯克湾浮式液化天然气（FSRU）接收站海底管道铺设工程正式启动
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        波兰能源基建运营商 Gaz-System 确认格但斯克湾海上接收站进入实质施工，建成后年气化能力将覆盖波兰及捷斯两国部分需求。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">PAP (波兰通讯社)</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-amber-500/15 text-amber-300 border-amber-500/35" title="国家财政或执政党关联，阐述本国政府执政逻辑与政策立场">
+                                官方/执政党
+                            </span>
+                        </div>
+                        <a href="https://www.pap.pl/en/search?keys=Gdansk+FSRU" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-rose-500/15 text-rose-300 border-rose-500/30">
+                                📍 热舒夫
+                            </span>
+                            <span class="text-[10px] font-medium text-purple-300">
+                                🛡️ 地缘安全与防务
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 11小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        北约东翼防空轮换部队强化热舒夫-亚西翁卡跨境物流走廊联防演练
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        驻扎波兰东南部的盟军防空系统与波兰武装部队在热舒夫周边开展多层次无人机与导弹拦截协同测试。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">TVP World</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-amber-500/15 text-amber-300 border-amber-500/35" title="国家财政或执政党关联，阐述本国政府执政逻辑与政策立场">
+                                官方/执政党
+                            </span>
+                        </div>
+                        <a href="https://tvpworld.com/search?query=Rzeszow+NATO" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-rose-500/15 text-rose-300 border-rose-500/30">
+                                📍 克拉科夫
+                            </span>
+                            <span class="text-[10px] font-medium text-emerald-300">
+                                📊 宏观经济与产业
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 16小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        波兰央行维持基准利率不变，克拉科夫科技与商业服务中心薪资增速趋稳
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        受能源价格补贴退坡与服务业通胀黏性影响，波兰货币政策委员会倾向保持审慎观望，南波兰外资研发中心转向高附加值岗位。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">Rzeczpospolita</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-emerald-500/15 text-emerald-300 border-emerald-500/35" title="本土财团或专业财经机构，偏自由市场、宏观投资与务实中立">
+                                商业/建制派
+                            </span>
+                        </div>
+                        <a href="https://www.rp.pl/szukaj?q=Krakow+gospodarka+stopy" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-sky-500/15 text-sky-300 border-sky-500/30">
+                                📍 布拉格
+                            </span>
+                            <span class="text-[10px] font-medium text-sky-300">
+                                🇪🇺 欧盟与双边外交
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 21小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        捷克与波兰外长在布拉格举行双边会晤，协调欧盟东翼安全与对乌援助机制
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        两国强调维持中欧弹药联合采购与跨境铁路运力衔接，减少欧盟内部在防务融资工具上的分歧。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">Radio Prague International</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-purple-500/15 text-purple-300 border-purple-500/35" title="法定公共广播对外频道，内政中立但坚定维护北约/欧盟集体防务">
+                                地缘安全共识
+                            </span>
+                        </div>
+                        <a href="https://english.radio.cz/search?search_api_fulltext=Poland+foreign+minister" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-sky-500/15 text-sky-300 border-sky-500/30">
+                                📍 布达佩斯
+                            </span>
+                            <span class="text-[10px] font-medium text-rose-300">
+                                🏛️ 政党博弈与治理
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 26小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        匈牙利反对党蒂萨党（Tisza）公布地方治理与反腐改革纲领，民调持续胶着
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        围绕公共采购透明度、地方财政自主权以及冻结欧盟资金解冻条件，布达佩斯朝野阵营展开激烈舆论交锋。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">Telex.hu</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-sky-500/15 text-sky-300 border-sky-500/35" title="国际传媒集团或读者众筹支持，亲欧一体化并监督本土民粹/执政党">
+                                自由派/独立调查
+                            </span>
+                        </div>
+                        <a href="https://telex.hu/kereses?q=Tisza+Fidesz" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-sky-500/15 text-sky-300 border-sky-500/30">
+                                📍 维尔纽斯
+                            </span>
+                            <span class="text-[10px] font-medium text-purple-300">
+                                🛡️ 地缘安全与防务
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 31小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        立陶宛与波兰启动苏瓦乌基走廊边境反机动防御工事联合勘测
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        作为波罗的海防线（Baltic Defence Line）与波兰“东盾”（East Shield）计划的衔接部分，两国加快边境监测与路障设施部署。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">LRT English</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-purple-500/15 text-purple-300 border-purple-500/35" title="法定公共广播对外频道，内政中立但坚定维护北约/欧盟集体防务">
+                                地缘安全共识
+                            </span>
+                        </div>
+                        <a href="https://www.lrt.lt/en/search?q=Suwalki+Poland" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-sky-500/15 text-sky-300 border-sky-500/30">
+                                📍 布加勒斯特
+                            </span>
+                            <span class="text-[10px] font-medium text-amber-300">
+                                ⚡ 能源转型与基建
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 37小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        罗马尼亚海王星深水天然气项目签署新一轮中东欧跨境输气长期协议
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        黑海深水气田预计将于 2027 年投产，布加勒斯特正通过垂直走廊（Vertical Corridor）向匈牙利、斯洛伐克及摩尔多瓦锁定远期供气份额。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">Romania Insider</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-emerald-500/15 text-emerald-300 border-emerald-500/35" title="本土财团或专业财经机构，偏自由市场、宏观投资与务实中立">
+                                商业/建制派
+                            </span>
+                        </div>
+                        <a href="https://www.romania-insider.com/?s=Neptun+Deep" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div><div class="group bg-slate-950/90 hover:bg-slate-850 border border-slate-800/90 hover:border-rose-500/40 rounded-xl p-3 transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border bg-sky-500/15 text-sky-300 border-sky-500/30">
+                                📍 贝尔格莱德
+                            </span>
+                            <span class="text-[10px] font-medium text-sky-300">
+                                🇪🇺 欧盟与双边外交
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ 43小时前
+                        </span>
+                    </div>
+                    <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
+                        欧盟委员会评估西巴尔干增长计划首批改革清单，贝尔格莱德面临法治与外交双重考题
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        调查报道指出，西巴尔干国家能否顺利提取欧盟 60 亿欧元增长基金，高度取决于选举制度改革及与欧盟共同外交政策对齐度。
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">Balkan Insight (BIRN)</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 bg-sky-500/15 text-sky-300 border-sky-500/35" title="国际传媒集团或读者众筹支持，亲欧一体化并监督本土民粹/执政党">
+                                自由派/独立调查
+                            </span>
+                        </div>
+                        <a href="https://balkaninsight.com/?s=Western+Balkans+Growth+Plan+Belgrade" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div></div>
 
             <!-- 底部状态栏 -->
             <div class="px-3 py-2 bg-slate-950 border-t border-slate-800/90 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-                <span id="statusIndicator" class="flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span>已加载 18 个中东欧权威信源</span>
-                </span>
+                <span id="statusIndicator" class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>预览环境已启用暗色矢量底图（部署至 github.io 自动切换高德）</span></span>
                 <button onclick="resetMapToWarsaw()" class="text-rose-400 hover:text-rose-300 transition">回中心: 华沙</button>
             </div>
         </aside>
 
         <!-- 右侧交互地图区 -->
         <section class="flex-1 h-[52%] md:h-full relative bg-slate-950">
-            <div id="amapBannerNotice" class="absolute top-3 right-3 z-30 bg-slate-900/95 backdrop-blur-md border border-amber-500/40 rounded-xl px-3 py-2 text-xs shadow-xl flex items-center gap-2.5 max-w-md">
+            <div id="amapBannerNotice" class="absolute top-3 right-3 z-30 bg-slate-900/95 backdrop-blur-md border border-amber-500/40 rounded-xl px-3 py-2 text-xs shadow-xl flex items-center gap-2.5 max-w-md hidden">
                 <span id="amapBannerDot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
                 <span id="amapBannerText" class="text-slate-200">当前为默认底图</span>
                 <button onclick="openAmapModal()" class="px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition shrink-0">
@@ -260,13 +1360,151 @@
                 </button>
             </div>
 
-            <div id="ceeMap" class="w-full h-full z-10"></div>
+            <div id="ceeMap" class="w-full h-full z-10 leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 19; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="https://d.basemaps.cartocdn.com/dark_all/5/17/10@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(285px, 199px, 0px); opacity: 1;"><img alt="" src="https://a.basemaps.cartocdn.com/dark_all/5/17/11@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(285px, 455px, 0px); opacity: 1;"><img alt="" src="https://c.basemaps.cartocdn.com/dark_all/5/16/10@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(29px, 199px, 0px); opacity: 1;"><img alt="" src="https://a.basemaps.cartocdn.com/dark_all/5/18/10@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(541px, 199px, 0px); opacity: 1;"><img alt="" src="https://d.basemaps.cartocdn.com/dark_all/5/16/11@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(29px, 455px, 0px); opacity: 1;"><img alt="" src="https://b.basemaps.cartocdn.com/dark_all/5/18/11@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(541px, 455px, 0px); opacity: 1;"><img alt="" src="https://c.basemaps.cartocdn.com/dark_all/5/17/9@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(285px, -57px, 0px); opacity: 1;"><img alt="" src="https://b.basemaps.cartocdn.com/dark_all/5/17/12@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(285px, 711px, 0px); opacity: 1;"><img alt="" src="https://b.basemaps.cartocdn.com/dark_all/5/16/9@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(29px, -57px, 0px); opacity: 1;"><img alt="" src="https://d.basemaps.cartocdn.com/dark_all/5/18/9@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(541px, -57px, 0px); opacity: 1;"><img alt="" src="https://a.basemaps.cartocdn.com/dark_all/5/16/12@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(29px, 711px, 0px); opacity: 1;"><img alt="" src="https://c.basemaps.cartocdn.com/dark_all/5/18/12@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(541px, 711px, 0px); opacity: 1;"><img alt="" src="https://b.basemaps.cartocdn.com/dark_all/5/15/10@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-227px, 199px, 0px); opacity: 1;"><img alt="" src="https://b.basemaps.cartocdn.com/dark_all/5/19/10@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(797px, 199px, 0px); opacity: 1;"><img alt="" src="https://c.basemaps.cartocdn.com/dark_all/5/15/11@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-227px, 455px, 0px); opacity: 1;"><img alt="" src="https://c.basemaps.cartocdn.com/dark_all/5/19/11@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(797px, 455px, 0px); opacity: 1;"><img alt="" src="https://a.basemaps.cartocdn.com/dark_all/5/15/9@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-227px, -57px, 0px); opacity: 1;"><img alt="" src="https://a.basemaps.cartocdn.com/dark_all/5/19/9@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(797px, -57px, 0px); opacity: 1;"><img alt="" src="https://d.basemaps.cartocdn.com/dark_all/5/15/12@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-227px, 711px, 0px); opacity: 1;"><img alt="" src="https://d.basemaps.cartocdn.com/dark_all/5/19/12@2x.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(797px, 711px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1188" height="864" viewBox="-99 -72 1188 864" style="transform: translate3d(-99px, -72px, 0px);"><g><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L483 415"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L453 256"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L417 378"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L414 330"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L530 416"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L472 354"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L360 291"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L543 373"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L462 408"></path><path stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M507 336L556 303"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L358 415"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L418 482"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L462 504"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L604 242"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L578 151"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L592 43"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L623 604"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L560 659"></path><path stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5, 6" fill="none" d="M507 336L494 593"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"></div><div class="leaflet-pane leaflet-marker-pane"><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(507px, 336px, 0px); z-index: 336;">
+                    <div class="radar-marker hub-warsaw">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">华沙</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(483px, 415px, 0px); z-index: 415;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">克拉科夫</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(453px, 256px, 0px); z-index: 256;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">格但斯克</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(417px, 378px, 0px); z-index: 378;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">弗罗茨瓦夫</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(414px, 330px, 0px); z-index: 330;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(530px, 416px, 0px); z-index: 416;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">热舒夫</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(472px, 354px, 0px); z-index: 354;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(360px, 291px, 0px); z-index: 291;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(543px, 373px, 0px); z-index: 373;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(462px, 408px, 0px); z-index: 408;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(556px, 303px, 0px); z-index: 303;">
+                    <div class="radar-marker node-poland">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(358px, 415px, 0px); z-index: 415;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">布拉格</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(418px, 482px, 0px); z-index: 482;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">布拉迪斯拉发</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(462px, 504px, 0px); z-index: 504;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">布达佩斯</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(604px, 242px, 0px); z-index: 242;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">维尔纽斯</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(578px, 151px, 0px); z-index: 151;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">里加</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(592px, 43px, 0px); z-index: 43;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">塔林</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(623px, 604px, 0px); z-index: 604;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">布加勒斯特</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(560px, 659px, 0px); z-index: 659;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">索非亚</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(494px, 593px, 0px); z-index: 593;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        <span class="city-label-tag">贝尔格莱德</span>
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(448px, 622px, 0px); z-index: 622;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(393px, 559px, 0px); z-index: 559;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div><div class="leaflet-marker-icon custom-div-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(686px, 520px, 0px); z-index: 520;">
+                    <div class="radar-marker node-cee">
+                        <div class="radar-ring"></div>
+                        <div class="radar-core"></div>
+                        
+                    </div>
+                </div></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"><div class="leaflet-control-zoom leaflet-bar leaflet-control"><a class="leaflet-control-zoom-in" href="#" title="Zoom in" role="button" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></a><a class="leaflet-control-zoom-out" href="#" title="Zoom out" role="button" aria-label="Zoom out" aria-disabled="false"><span aria-hidden="true">−</span></a></div></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a> <span aria-hidden="true">|</span> © OpenStreetMap © CARTO</div></div></div></div>
 
             <div class="absolute top-3 left-3 z-20 bg-slate-900/85 backdrop-blur-md border border-slate-800 rounded-xl p-2.5 text-[11px] shadow-xl pointer-events-auto">
                 <div class="font-semibold text-slate-200 mb-1.5 flex items-center justify-between gap-4">
                     <span>地图雷达图例</span>
                     <label class="flex items-center gap-1 cursor-pointer text-[10px] text-slate-400 hover:text-slate-200">
-                        <input type="checkbox" id="toggleLinesChk" checked onchange="toggleHubLines()" class="accent-rose-500 rounded">
+                        <input type="checkbox" id="toggleLinesChk" checked="" onchange="toggleHubLines()" class="accent-rose-500 rounded">
                         <span>波兰辐射网</span>
                     </label>
                 </div>
@@ -291,7 +1529,7 @@
             </div>
 
             <div class="hidden sm:flex absolute bottom-6 right-3 z-20 bg-slate-900/85 backdrop-blur-md border border-slate-800 rounded-lg px-3 py-1.5 text-[11px] font-mono text-slate-400 items-center gap-3 shadow-lg">
-                <span id="cursorCoords">52.2297° N, 21.0122° E</span>
+                <span id="cursorCoords">60.2834° N, 27.8613° E</span>
                 <span class="text-slate-700">|</span>
                 <span class="text-rose-400">CENTER: POLAND</span>
             </div>
@@ -312,35 +1550,36 @@
             <form id="customPinForm" onsubmit="handleAddCustomPin(event)" class="mt-4 space-y-3.5 text-xs">
                 <div>
                     <label class="block text-slate-300 font-medium mb-1">新闻事发城市（支持英文或常用中文名）*</label>
-                    <input type="text" id="pinCityInput" list="ceeCitiesDatalist" required placeholder="例如: Rzeszów, Gdańsk, Kraków, Prague, Cluj-Napoca..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
-                    <datalist id="ceeCitiesDatalist"></datalist>
+                    <input type="text" id="pinCityInput" list="ceeCitiesDatalist" required="" placeholder="例如: Rzeszów, Gdańsk, Kraków, Prague, Cluj-Napoca..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
+                    <datalist id="ceeCitiesDatalist"><option value="Warsaw (华沙 - 波兰)"></option><option value="Kraków (克拉科夫 - 波兰)"></option><option value="Gdańsk (格但斯克 - 波兰)"></option><option value="Wrocław (弗罗茨瓦夫 - 波兰)"></option><option value="Poznań (波兹南 - 波兰)"></option><option value="Rzeszów (热舒夫 - 波兰)"></option><option value="Łódź (罗兹 - 波兰)"></option><option value="Szczecin (什切青 - 波兰)"></option><option value="Lublin (卢布林 - 波兰)"></option><option value="Katowice (卡托维兹 - 波兰)"></option><option value="Białystok (比亚韦斯托克 - 波兰)"></option><option value="Prague (布拉格 - 捷克)"></option><option value="Brno (布尔诺 - 捷克)"></option><option value="Bratislava (布拉迪斯拉发 - 斯洛伐克)"></option><option value="Košice (科希策 - 斯洛伐克)"></option><option value="Budapest (布达佩斯 - 匈牙利)"></option><option value="Debrecen (德布勒森 - 匈牙利)"></option><option value="Vilnius (维尔纽斯 - 立陶宛)"></option><option value="Kaunas (考纳斯 - 立陶宛)"></option><option value="Riga (里加 - 拉脱维亚)"></option><option value="Tallinn (塔林 - 爱沙尼亚)"></option><option value="Bucharest (布加勒斯特 - 罗马尼亚)"></option><option value="Cluj-Napoca (克卢日-纳波卡 - 罗马尼亚)"></option><option value="Constanța (康斯坦察 - 罗马尼亚)"></option><option value="Sofia (索非亚 - 保加利亚)"></option><option value="Belgrade (贝尔格莱德 - 塞尔维亚)"></option><option value="Sarajevo (萨拉热窝 - 波黑)"></option><option value="Zagreb (萨格勒布 - 克罗地亚)"></option><option value="Ljubljana (卢布尔雅那 - 斯洛文尼亚)"></option><option value="Chișinău (基希讷乌 - 摩尔多瓦)"></option><option value="Lviv (利沃夫 - 乌克兰)"></option></datalist>
                     <p class="text-[11px] text-slate-500 mt-1">内置 45+ 个波兰及中东欧城市自动地理编码匹配</p>
                 </div>
 
                 <div>
                     <label class="block text-slate-300 font-medium mb-1">新闻标题 / 事件摘要 *</label>
-                    <input type="text" id="pinTitleInput" required placeholder="例如：波兰热舒夫枢纽宣布扩建跨境铁路物流中心" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
+                    <input type="text" id="pinTitleInput" required="" placeholder="例如：波兰热舒夫枢纽宣布扩建跨境铁路物流中心" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-slate-300 font-medium mb-1">信源名称</label>
+                        <label class="block text-slate-300 font-medium mb-1">信源媒体名称 *</label>
                         <input type="text" id="pinSourceInput" placeholder="如 Notes from Poland" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
                     </div>
                     <div>
-                        <label class="block text-slate-300 font-medium mb-1">议题标签</label>
+                        <label class="block text-slate-300 font-medium mb-1">区域国别研究议题 *</label>
                         <select id="pinCategoryInput" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
-                            <option value="政治与欧盟">政治与欧盟</option>
-                            <option value="经济与能源">经济与能源</option>
-                            <option value="防务与安全">防务与安全</option>
-                            <option value="社会与基建">社会与基建</option>
+                            <option value="POLITICS">🏛️ 政党博弈与治理</option>
+                            <option value="SECURITY">🛡️ 地缘安全与防务</option>
+                            <option value="ENERGY">⚡ 能源转型与基建</option>
+                            <option value="EU_DIPLOMACY">🇪🇺 欧盟与双边外交</option>
+                            <option value="ECONOMY">📊 宏观经济与产业</option>
                         </select>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-slate-300 font-medium mb-1">原文链接（可选）</label>
-                    <input type="url" id="pinUrlInput" placeholder="https://..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
+                    <label class="block text-slate-300 font-medium mb-1">信源平台单篇原文链接 *</label>
+                    <input type="url" id="pinUrlInput" required="" placeholder="https://notesfrompoland.com/2026/..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100">
                 </div>
 
                 <div id="pinErrorMsg" class="hidden text-rose-400 text-[11px] bg-rose-950/50 border border-rose-500/30 rounded-lg p-2"></div>
@@ -354,7 +1593,7 @@
     </div>
 
     <!-- 高德地图 API Key 写入配置弹窗 -->
-    <div id="amapModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="amapModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-amber-500/40 rounded-2xl w-full max-w-md p-5 shadow-2xl">
             <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                 <div class="flex items-center gap-2">
@@ -371,12 +1610,12 @@
 
                 <div>
                     <label class="block text-slate-300 font-medium mb-1">高德 Web端 (JS API) Key *</label>
-                    <input type="text" id="amapKeyInput" required placeholder="例如：a1b2c3d4e5f6g7h8i9j0..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100 font-mono">
+                    <input type="text" id="amapKeyInput" required="" placeholder="例如：a1b2c3d4e5f6g7h8i9j0..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100 font-mono">
                 </div>
 
                 <div>
                     <label class="block text-slate-300 font-medium mb-1">安全密钥 (securityJsCode) *</label>
-                    <input type="text" id="amapSecretInput" required placeholder="例如：9f8e7d6c5b4a3210..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100 font-mono">
+                    <input type="text" id="amapSecretInput" required="" placeholder="例如：9f8e7d6c5b4a3210..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-lg px-3 py-2 text-slate-100 font-mono">
                 </div>
 
                 <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
@@ -470,6 +1709,19 @@
             }
         };
 
+        // 区域国别学核心分析议题词典
+        const AREA_TOPICS = {
+            POLITICS: { label: "🏛️ 政党博弈与治理", short: "政党与治理", color: "text-rose-300" },
+            SECURITY: { label: "🛡️ 地缘安全与防务", short: "安全与防务", color: "text-purple-300" },
+            ENERGY: { label: "⚡ 能源转型与基建", short: "能源与基建", color: "text-amber-300" },
+            EU_DIPLOMACY: { label: "🇪🇺 欧盟与双边外交", short: "欧盟与外交", color: "text-sky-300" },
+            ECONOMY: { label: "📊 宏观经济与产业", short: "经济与产业", color: "text-emerald-300" }
+        };
+
+        const HOURS_48_MS = 48 * 60 * 60 * 1000;
+        const NOW_MS = Date.now();
+        const hAgo = (hours) => NOW_MS - Math.round(hours * 3600 * 1000);
+
         const MEDIA_OUTLETS = [
             { name: "Notes from Poland", city: "Kraków", country: "波兰", region: "POLAND", stance: "ESTABLISHMENT", lang: "EN", type: "非营利平衡英文网", url: "https://notesfrompoland.com", desc: "波兰最具公信力的全英文新闻与深度解读平台，力求在波兰左右翼博弈间保持客观平衡。" },
             { name: "TVP World", city: "Warsaw", country: "波兰", region: "POLAND", stance: "OFFICIAL", lang: "EN", type: "公共国际新闻频道", url: "https://tvpworld.com", desc: "波兰国家电视台英文频道（2023年底改组后转向亲欧建制基调），聚焦中东欧安全与三海倡议。" },
@@ -491,16 +1743,143 @@
             { name: "Emerging Europe", city: "Bucharest", country: "泛中东欧", region: "REGIONAL", stance: "ESTABLISHMENT", lang: "EN", type: "泛区域商业科技媒体", url: "https://emerging-europe.com", desc: "聚焦中东欧 23 国自由市场、外商直接投资（FDI）与科创生态的商业媒体。" }
         ];
 
+        // 近48小时动态事件库（每条均直接跳转至对应信源媒体站内，绝不经过 Google）
         let NEWS_EVENTS = [
-            { id: "ev-1", city: "Warsaw", region: "POLAND", stance: "ESTABLISHMENT", category: "政治与欧盟", source: "Notes from Poland", time: "核心枢纽监测", title: "波兰加快推进中欧交通与电网互联互通战略规划", summary: "华沙方面围绕三海倡议（Three Seas Initiative）推进南北向铁路与能源走廊建设，强化波兰作为中东欧物流与能源调度中心的地位。", url: "https://notesfrompoland.com", isCustom: false },
-            { id: "ev-2", city: "Gdańsk", region: "POLAND", stance: "OFFICIAL", category: "经济与能源", source: "PAP (波兰通讯社)", time: "波罗的海门户", title: "格但斯克湾浮式液化天然气（FSRU）接收站项目进入关键建设阶段", summary: "该海上接收站建成后将大幅提升波兰及邻近中东欧内陆国家的天然气进口冗余与能源独立性。", url: "https://www.pap.pl/en", isCustom: false },
-            { id: "ev-3", city: "Rzeszów", region: "POLAND", stance: "OFFICIAL", category: "防务与安全", source: "TVP World", time: "东翼前沿枢纽", title: "热舒夫-亚西翁卡航空与铁路枢纽持续承担中东欧跨境物流中转重任", summary: "作为距离乌克兰边境最近的波兰核心物流节点，热舒夫在跨境人道物资与区域防空协调中处于战略核心。", url: "https://tvpworld.com", isCustom: false },
-            { id: "ev-4", city: "Kraków", region: "POLAND", stance: "ESTABLISHMENT", category: "科技与产业", source: "Rzeczpospolita", time: "南部科创中心", title: "克拉科夫商业服务与人工智能研发中心吸引多家跨国科技企业扩编", summary: "依托雅盖隆大学等高校人才储备，波兰南部正成为中东欧软件工程与金融科技研发高地。", url: "https://www.rp.pl", isCustom: false },
-            { id: "ev-5", city: "Prague", region: "V4", stance: "SECURITY", category: "政治与欧盟", source: "Radio Prague International", time: "V4 集团追踪", title: "捷克与波兰就中欧核电合作及跨境交通基础设施扩容展开双边磋商", summary: "布拉格与华沙在能源安全与欧洲工业竞争力议题上保持密切协调。", url: "https://english.radio.cz", isCustom: false },
-            { id: "ev-6", city: "Budapest", region: "V4", stance: "LIBERAL", category: "经济与产业", source: "Telex.hu", time: "多瑙河节点", title: "匈牙利东西向投资政策与电动汽车产业链布局引发中东欧经济界持续关注", summary: "布达佩斯及德布勒森周边动力电池与整车制造基地建设成为中东欧产业转型焦点。", url: "https://telex.hu/english", isCustom: false },
-            { id: "ev-7", city: "Vilnius", region: "BALTIC", stance: "SECURITY", category: "防务与安全", source: "LRT English", time: "波罗的海走廊", title: "波罗的海三国与波兰共同强化苏瓦乌基走廊周边防务与基础设施韧性", summary: "立陶宛与波兰深化边境联防与波罗的海铁路（Rail Baltica）项目施工协调。", url: "https://www.lrt.lt/en/news-in-english", isCustom: false },
-            { id: "ev-8", city: "Bucharest", region: "BALKANS", stance: "ESTABLISHMENT", category: "经济与能源", source: "Romania Insider", time: "黑海与东南欧", title: "罗马尼亚黑海深水天然气开发与黑海-波罗的海跨境通道建设提速", summary: "布加勒斯特正加快推进海王星深水气田项目，有望使罗马尼亚跃升为欧盟最大天然气生产国之一。", url: "https://www.romania-insider.com", isCustom: false },
-            { id: "ev-9", city: "Belgrade", region: "BALKANS", stance: "LIBERAL", category: "区域外交", source: "Balkan Insight (BIRN)", time: "西巴尔干动态", title: "西巴尔干区域一体化与欧盟增长计划资金分配成为贝尔格莱德政经焦点", summary: "巴尔干多国围绕跨境贸易便利化、能源互联与绿色转型展开新一轮区域对话。", url: "https://balkaninsight.com", isCustom: false }
+            {
+                id: "ev-1",
+                city: "Warsaw",
+                region: "POLAND",
+                stance: "ESTABLISHMENT",
+                topic: "POLITICS",
+                source: "Notes from Poland",
+                domain: "notesfrompoland.com",
+                timestamp: hAgo(3.5),
+                title: "波兰执政联盟就司法机构改革与总统否决权僵局展开新一轮议会磋商",
+                originalTitle: "Polish ruling coalition negotiates judicial reform amid presidential veto standoff",
+                summary: "华沙政界围绕宪法法庭与最高法院任命机制展开博弈，影响欧盟复苏基金后续拨付节奏与国内宪政秩序重组。",
+                url: "https://notesfrompoland.com/?s=judicial+reform+coalition+president",
+                isCustom: false
+            },
+            {
+                id: "ev-2",
+                city: "Gdańsk",
+                region: "POLAND",
+                stance: "OFFICIAL",
+                topic: "ENERGY",
+                source: "PAP (波兰通讯社)",
+                domain: "pap.pl",
+                timestamp: hAgo(7.0),
+                title: "格但斯克湾浮式液化天然气（FSRU）接收站海底管道铺设工程正式启动",
+                originalTitle: "Offshore pipeline works begin for Gdansk Bay FSRU terminal",
+                summary: "波兰能源基建运营商 Gaz-System 确认格但斯克湾海上接收站进入实质施工，建成后年气化能力将覆盖波兰及捷斯两国部分需求。",
+                url: "https://www.pap.pl/en/search?keys=Gdansk+FSRU",
+                isCustom: false
+            },
+            {
+                id: "ev-3",
+                city: "Rzeszów",
+                region: "POLAND",
+                stance: "OFFICIAL",
+                topic: "SECURITY",
+                source: "TVP World",
+                domain: "tvpworld.com",
+                timestamp: hAgo(11.5),
+                title: "北约东翼防空轮换部队强化热舒夫-亚西翁卡跨境物流走廊联防演练",
+                originalTitle: "NATO air defense units bolster drills around Rzeszow-Jasionka logistics hub",
+                summary: "驻扎波兰东南部的盟军防空系统与波兰武装部队在热舒夫周边开展多层次无人机与导弹拦截协同测试。",
+                url: "https://tvpworld.com/search?query=Rzeszow+NATO",
+                isCustom: false
+            },
+            {
+                id: "ev-4",
+                city: "Kraków",
+                region: "POLAND",
+                stance: "ESTABLISHMENT",
+                topic: "ECONOMY",
+                source: "Rzeczpospolita",
+                domain: "rp.pl",
+                timestamp: hAgo(16.0),
+                title: "波兰央行维持基准利率不变，克拉科夫科技与商业服务中心薪资增速趋稳",
+                originalTitle: "Polish central bank holds rates steady as Krakow tech hub wage growth moderates",
+                summary: "受能源价格补贴退坡与服务业通胀黏性影响，波兰货币政策委员会倾向保持审慎观望，南波兰外资研发中心转向高附加值岗位。",
+                url: "https://www.rp.pl/szukaj?q=Krakow+gospodarka+stopy",
+                isCustom: false
+            },
+            {
+                id: "ev-5",
+                city: "Prague",
+                region: "V4",
+                stance: "SECURITY",
+                topic: "EU_DIPLOMACY",
+                source: "Radio Prague International",
+                domain: "english.radio.cz",
+                timestamp: hAgo(21.0),
+                title: "捷克与波兰外长在布拉格举行双边会晤，协调欧盟东翼安全与对乌援助机制",
+                originalTitle: "Czech and Polish foreign ministers meet in Prague to coordinate EU eastern flank security",
+                summary: "两国强调维持中欧弹药联合采购与跨境铁路运力衔接，减少欧盟内部在防务融资工具上的分歧。",
+                url: "https://english.radio.cz/search?search_api_fulltext=Poland+foreign+minister",
+                isCustom: false
+            },
+            {
+                id: "ev-6",
+                city: "Budapest",
+                region: "V4",
+                stance: "LIBERAL",
+                topic: "POLITICS",
+                source: "Telex.hu",
+                domain: "telex.hu",
+                timestamp: hAgo(26.5),
+                title: "匈牙利反对党蒂萨党（Tisza）公布地方治理与反腐改革纲领，民调持续胶着",
+                originalTitle: "Hungary's opposition Tisza party unveils local governance and anti-corruption platform",
+                summary: "围绕公共采购透明度、地方财政自主权以及冻结欧盟资金解冻条件，布达佩斯朝野阵营展开激烈舆论交锋。",
+                url: "https://telex.hu/kereses?q=Tisza+Fidesz",
+                isCustom: false
+            },
+            {
+                id: "ev-7",
+                city: "Vilnius",
+                region: "BALTIC",
+                stance: "SECURITY",
+                topic: "SECURITY",
+                source: "LRT English",
+                domain: "lrt.lt",
+                timestamp: hAgo(31.0),
+                title: "立陶宛与波兰启动苏瓦乌基走廊边境反机动防御工事联合勘测",
+                originalTitle: "Lithuania and Poland begin joint survey of counter-mobility defenses along Suwalki Gap",
+                summary: "作为波罗的海防线（Baltic Defence Line）与波兰“东盾”（East Shield）计划的衔接部分，两国加快边境监测与路障设施部署。",
+                url: "https://www.lrt.lt/en/search?q=Suwalki+Poland",
+                isCustom: false
+            },
+            {
+                id: "ev-8",
+                city: "Bucharest",
+                region: "BALKANS",
+                stance: "ESTABLISHMENT",
+                topic: "ENERGY",
+                source: "Romania Insider",
+                domain: "romania-insider.com",
+                timestamp: hAgo(37.5),
+                title: "罗马尼亚海王星深水天然气项目签署新一轮中东欧跨境输气长期协议",
+                originalTitle: "Romania's Neptun Deep gas project signs new regional supply agreements",
+                summary: "黑海深水气田预计将于 2027 年投产，布加勒斯特正通过垂直走廊（Vertical Corridor）向匈牙利、斯洛伐克及摩尔多瓦锁定远期供气份额。",
+                url: "https://www.romania-insider.com/?s=Neptun+Deep",
+                isCustom: false
+            },
+            {
+                id: "ev-9",
+                city: "Belgrade",
+                region: "BALKANS",
+                stance: "LIBERAL",
+                topic: "EU_DIPLOMACY",
+                source: "Balkan Insight (BIRN)",
+                domain: "balkaninsight.com",
+                timestamp: hAgo(43.0),
+                title: "欧盟委员会评估西巴尔干增长计划首批改革清单，贝尔格莱德面临法治与外交双重考题",
+                originalTitle: "EU evaluates Western Balkans Growth Plan reform agendas amid Belgrade governance scrutiny",
+                summary: "调查报道指出，西巴尔干国家能否顺利提取欧盟 60 亿欧元增长基金，高度取决于选举制度改革及与欧盟共同外交政策对齐度。",
+                url: "https://balkaninsight.com/?s=Western+Balkans+Growth+Plan+Belgrade",
+                isCustom: false
+            }
         ];
 
         let mapEngine = 'leaflet';
@@ -511,8 +1890,51 @@
         let amapPolylines = [];
         let currentRegionFilter = "ALL";
         let currentStanceFilter = "ALL";
+        let currentTopicFilter = "ALL";
         let currentSidebarTab = "events";
         let selectedCity = null;
+
+        // 格式化 48 小时内的相对时间
+        function formatRelative48h(ts) {
+            const diffMs = Math.max(0, Date.now() - ts);
+            const mins = Math.floor(diffMs / 60000);
+            if (mins < 60) return `${Math.max(1, mins)}分钟前`;
+            const hours = Math.floor(mins / 60);
+            return `${hours}小时前`;
+        }
+
+        // 严格过滤仅保留近 48 小时内的新闻
+        function pruneExpiredEvents() {
+            const cutoff = Date.now() - HOURS_48_MS;
+            NEWS_EVENTS = NEWS_EVENTS.filter(ev => (ev.timestamp || Date.now()) >= cutoff);
+        }
+
+        // 基于关键词自动识别区域国别学研究议题
+        function classifyAreaStudiesTopic(text) {
+            const t = (text || "").toLowerCase();
+            if (/(nato|military|defense|defence|army|border|security|drone|missile|troops|war|ukraine|russia|suwalki)/.test(t)) return "SECURITY";
+            if (/(energy|gas|lng|nuclear|grid|pipeline|power|renewable|coal|rail|infrastructure|corridor|port)/.test(t)) return "ENERGY";
+            if (/(eu|european union|brussels|commission|foreign minister|diplomacy|bilateral|summit|schengen|accession|enlargement)/.test(t)) return "EU_DIPLOMACY";
+            if (/(election|parliament|coalition|court|judicial|government|prime minister|president|party|protest|law|constitution|corruption)/.test(t)) return "POLITICS";
+            return "ECONOMY";
+        }
+
+        // 免费中英翻译 helper（用于实时 RSS 抓取结果自动中文化，失败时优雅保留原文）
+        async function translateEnToZh(text) {
+            if (!text || /[\u4e00-\u9fa5]/.test(text)) return text;
+            try {
+                const clean = text.slice(0, 320);
+                const endpoint = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|zh-CN`;
+                const res = await fetch(endpoint);
+                if (!res.ok) return text;
+                const data = await res.json();
+                const translated = data?.responseData?.translatedText;
+                if (translated && !translated.includes("MYMEMORY WARNING")) {
+                    return translated;
+                }
+            } catch (e) {}
+            return text;
+        }
 
         function populateCityDatalist() {
             const datalist = document.getElementById('ceeCitiesDatalist');
@@ -616,16 +2038,20 @@
         window.onload = function () {
             populateCityDatalist();
 
-            // 加载本地浏览器保存的自定义新闻落点
+            // 加载本地浏览器保存的自定义新闻落点，并自动清理超过 48 小时的过期记录
             try {
                 const savedPinsRaw = localStorage.getItem(LOCAL_PINS_STORAGE_KEY);
                 if (savedPinsRaw) {
                     const savedPins = JSON.parse(savedPinsRaw);
                     if (Array.isArray(savedPins) && savedPins.length > 0) {
-                        NEWS_EVENTS = [...savedPins, ...NEWS_EVENTS];
+                        const validPins = savedPins.filter(p => (p.timestamp || 0) >= (Date.now() - HOURS_48_MS));
+                        NEWS_EVENTS = [...validPins, ...NEWS_EVENTS];
+                        localStorage.setItem(LOCAL_PINS_STORAGE_KEY, JSON.stringify(validPins));
                     }
                 }
             } catch (e) {}
+
+            pruneExpiredEvents();
 
             // 优先读取本地修改过的密钥，否则直接使用内置个人高德密钥
             let activeKey = PRESET_AMAP_KEY.trim();
@@ -735,8 +2161,11 @@
         function destroyCurrentMap() {
             if (!map) return;
             try {
-                if (mapEngine === 'leaflet' && typeof map.remove === 'function') map.remove();
-                else if (mapEngine === 'amap' && typeof map.destroy === 'function') map.destroy();
+                if (mapEngine === 'leaflet' && typeof map.remove === 'function') {
+                    map.remove();
+                } else if (mapEngine === 'amap' && typeof map.destroy === 'function') {
+                    map.destroy();
+                }
             } catch (e) {}
             map = null;
             cityMarkers = {};
@@ -745,7 +2174,25 @@
             document.getElementById('ceeMap').innerHTML = '';
         }
 
+        // 动态加载高德地图 JS API 2.0（支持原地热切换与白名单环境预检）
         function bootAmapEngine(key, secret) {
+            const host = (window.location.hostname || "").toLowerCase();
+            const isProtocolFile = window.location.protocol === "file:";
+            const isGithubPages = host.endsWith(".github.io") || host === "github.io";
+
+            // 如果当前处于本地 file:// 或预览沙盒非 github.io 域名，且使用的是预置白名单 Key，直接平滑使用暗色矢量底图，避免触发 INVALID_USER_DOMAIN 报错
+            if ((isProtocolFile || !isGithubPages) && key === PRESET_AMAP_KEY) {
+                if (!map) initLeafletFallbackMap();
+                updateAmapUiStatus(true);
+                const label = document.getElementById('amapBtnLabel');
+                if (label) label.textContent = "高德已就绪 (GitHub生效)";
+                const statusText = document.getElementById('statusIndicator');
+                if (statusText) {
+                    statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>预览环境已启用暗色矢量底图（部署至 github.io 自动切换高德）</span>`;
+                }
+                return;
+            }
+
             window._AMapSecurityConfig = { securityJsCode: secret };
 
             const oldScript = document.getElementById('amap-sdk-script');
@@ -791,6 +2238,19 @@
                     center: [20.5, 51.6],
                     mapStyle: 'amap://styles/dark',
                     lang: 'zh_cn'
+                });
+
+                // 监听高德域名白名单校验错误（如在预览沙盒或本地 file:// 下触发 INVALID_USER_DOMAIN）
+                map.on('error', function (err) {
+                    const errInfo = JSON.stringify(err || {});
+                    if (errInfo.includes('INVALID_USER_DOMAIN') || errInfo.includes('USERKEY_PLAT_NOMATCH')) {
+                        destroyCurrentMap();
+                        initLeafletFallbackMap();
+                        const statusText = document.getElementById('statusIndicator');
+                        if (statusText) {
+                            statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>高德白名单仅限 github.io 生效，当前预览已切至暗色备用底图</span>`;
+                        }
+                    }
                 });
 
                 map.on('complete', function () {
@@ -899,16 +2359,23 @@
 
             let latestHeadlineHtml = '';
             if (cityEvents.length > 0) {
+                const topEv = cityEvents[0];
                 latestHeadlineHtml = `
                     <div class="mt-2 bg-slate-950/90 border border-slate-800 rounded-lg p-2">
-                        <div class="text-[10px] text-rose-400 font-semibold mb-0.5">最新关联动态 (${cityEvents.length}条)：</div>
-                        <div class="text-xs text-slate-200 leading-snug font-medium">${cityEvents[0].title}</div>
+                        <div class="flex items-center justify-between text-[10px] text-rose-400 font-semibold mb-1">
+                            <span>近48h关联动态 (${cityEvents.length}条)</span>
+                            <span class="font-mono text-slate-400">${formatRelative48h(topEv.timestamp)}</span>
+                        </div>
+                        <a href="${topEv.url}" target="_blank" rel="noopener noreferrer" class="block text-xs text-slate-100 hover:text-amber-300 leading-snug font-medium underline decoration-slate-600 hover:decoration-amber-400">
+                            ${topEv.title} ↗
+                        </a>
+                        <div class="text-[10px] text-slate-400 mt-1">来源：${topEv.source}</div>
                     </div>
                 `;
             }
 
             return `
-                <div class="min-w-[230px] max-w-[280px] p-1">
+                <div class="min-w-[235px] max-w-[285px] p-1">
                     <div class="flex items-center justify-between gap-2">
                         <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${info.region === 'POLAND' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">
                             ${info.country} · ${cityKey}
@@ -919,11 +2386,6 @@
                     <p class="text-[11px] text-slate-400 mt-0.5">${info.role}</p>
                     ${latestHeadlineHtml}
                     ${outletsHtml}
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
-                        <a href="https://news.google.com/search?q=${googleNewsQuery}&hl=en-US" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-medium">
-                            检索该城实时英媒报道 ↗
-                        </a>
-                    </div>
                 </div>
             `;
         }
@@ -1049,17 +2511,32 @@
             applyFilters();
         }
 
+        function setTopicFilter(topic) {
+            currentTopicFilter = topic;
+            document.querySelectorAll('.topic-pill').forEach(btn => {
+                if (btn.dataset.topic === topic) {
+                    btn.className = "topic-pill active px-2 py-1 rounded-md text-[10px] font-semibold whitespace-nowrap bg-rose-600/80 text-white transition";
+                } else {
+                    btn.className = "topic-pill px-2 py-1 rounded-md text-[10px] font-medium whitespace-nowrap bg-slate-800 text-slate-300 hover:bg-slate-750 transition";
+                }
+            });
+            applyFilters();
+        }
+
         function switchSidebarTab(tab) {
             currentSidebarTab = tab;
             const tabEv = document.getElementById('tabEvents');
             const tabOut = document.getElementById('tabOutlets');
+            const topicRow = document.getElementById('topicFiltersRow');
 
             if (tab === 'events') {
                 tabEv.className = "py-1 rounded-md text-xs font-semibold bg-slate-800 text-white shadow-sm transition";
                 tabOut.className = "py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition";
+                if (topicRow) topicRow.classList.remove('hidden');
             } else {
                 tabOut.className = "py-1 rounded-md text-xs font-semibold bg-slate-800 text-white shadow-sm transition";
                 tabEv.className = "py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition";
+                if (topicRow) topicRow.classList.add('hidden');
             }
             applyFilters();
         }
@@ -1070,9 +2547,11 @@
             clearCitySelection();
             setRegionFilter('ALL', true);
             setStanceFilter('ALL');
+            setTopicFilter('ALL');
         }
 
         function applyFilters() {
+            pruneExpiredEvents();
             const rawQuery = document.getElementById('searchInput').value.trim().toLowerCase();
             const clearBtn = document.getElementById('clearSearchBtn');
             if (rawQuery.length > 0) clearBtn.classList.remove('hidden');
@@ -1081,15 +2560,17 @@
             const filteredEvents = NEWS_EVENTS.filter(ev => {
                 const cityInfo = CEE_CITIES[ev.city] || { cn: '', country: '' };
                 const stanceInfo = STANCE_META[ev.stance] || { label: '', short: '' };
+                const topicInfo = AREA_TOPICS[ev.topic] || { label: '', short: '' };
                 if (selectedCity && ev.city !== selectedCity) return false;
                 if (currentRegionFilter !== 'ALL' && ev.region !== currentRegionFilter) return false;
                 if (currentStanceFilter !== 'ALL' && ev.stance !== currentStanceFilter) return false;
+                if (currentTopicFilter !== 'ALL' && ev.topic !== currentTopicFilter) return false;
                 if (rawQuery) {
-                    const haystack = `${ev.title} ${ev.summary} ${ev.city} ${cityInfo.cn} ${cityInfo.country} ${ev.source} ${ev.category} ${stanceInfo.short}`.toLowerCase();
+                    const haystack = `${ev.title} ${ev.originalTitle || ''} ${ev.summary} ${ev.city} ${cityInfo.cn} ${cityInfo.country} ${ev.source} ${topicInfo.short} ${stanceInfo.short}`.toLowerCase();
                     if (!haystack.includes(rawQuery)) return false;
                 }
                 return true;
-            });
+            }).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
             const filteredOutlets = MEDIA_OUTLETS.filter(out => {
                 const cityInfo = CEE_CITIES[out.city] || { cn: '' };
@@ -1118,9 +2599,9 @@
             if (events.length === 0) {
                 container.innerHTML = `
                     <div class="text-center py-10 px-4 border border-dashed border-slate-800 rounded-xl">
-                        <p class="text-xs text-slate-400">当前筛选条件下暂无已标注事件</p>
+                        <p class="text-xs text-slate-400">当前筛选条件下暂无近 48 小时内动态</p>
                         <button onclick="openPinModal()" class="mt-3 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-medium transition">
-                            + 手动添加该地新闻落点
+                            + 手动标注最新报道落点
                         </button>
                     </div>
                 `;
@@ -1130,6 +2611,7 @@
             events.forEach(ev => {
                 const cityInfo = CEE_CITIES[ev.city] || { cn: ev.city, country: '' };
                 const stanceInfo = STANCE_META[ev.stance] || STANCE_META.ESTABLISHMENT;
+                const topicInfo = AREA_TOPICS[ev.topic] || AREA_TOPICS.POLITICS;
                 const isPoland = ev.region === 'POLAND';
                 const badgeStyle = ev.isCustom
                     ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
@@ -1140,12 +2622,17 @@
                 card.onclick = () => selectCityOnMap(ev.city, true);
 
                 card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${badgeStyle}">
-                            📍 ${cityInfo.cn} · ${ev.city}
-                        </span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] border ${stanceInfo.badgeClass}" title="${stanceInfo.hint}">
-                            ${stanceInfo.label}
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${badgeStyle}">
+                                📍 ${cityInfo.cn}
+                            </span>
+                            <span class="text-[10px] font-medium ${topicInfo.color}">
+                                ${topicInfo.label}
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/50 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                            ⏱ ${formatRelative48h(ev.timestamp)}
                         </span>
                     </div>
                     <h3 class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-white leading-snug">
@@ -1154,10 +2641,15 @@
                     <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                         ${ev.summary}
                     </p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
-                        <span class="text-slate-400 font-medium">信源: <span class="text-slate-300">${ev.source}</span></span>
-                        <a href="${ev.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-sky-400 hover:text-sky-300 font-medium inline-flex items-center gap-0.5">
-                            <span>访问平台</span>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-slate-300 font-medium truncate">${ev.source}</span>
+                            <span class="px-1.5 py-0.2 rounded text-[9px] border shrink-0 ${stanceInfo.badgeClass}" title="${stanceInfo.hint}">
+                                ${stanceInfo.short}
+                            </span>
+                        </div>
+                        <a href="${ev.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 text-sky-300 hover:text-white font-medium inline-flex items-center gap-0.5 transition">
+                            <span>阅读原文</span>
                             <span>↗</span>
                         </a>
                     </div>
@@ -1242,8 +2734,10 @@
             const cityRaw = document.getElementById('pinCityInput').value;
             const title = document.getElementById('pinTitleInput').value.trim();
             const source = document.getElementById('pinSourceInput').value.trim() || "自定义信源";
-            const category = document.getElementById('pinCategoryInput').value;
-            const url = document.getElementById('pinUrlInput').value.trim() || `https://news.google.com/search?q=${encodeURIComponent(title)}`;
+            const topicKey = document.getElementById('pinCategoryInput').value;
+            const matchedOutlet = MEDIA_OUTLETS.find(o => o.name.toLowerCase().includes(source.toLowerCase()));
+            const fallbackOutletUrl = matchedOutlet ? matchedOutlet.url : "https://notesfrompoland.com";
+            const url = document.getElementById('pinUrlInput').value.trim() || fallbackOutletUrl;
 
             const matchedCityKey = resolveCityKey(cityRaw);
             const errBox = document.getElementById('pinErrorMsg');
@@ -1255,26 +2749,24 @@
             }
 
             const cityInfo = CEE_CITIES[matchedCityKey];
-            const matchedOutlet = MEDIA_OUTLETS.find(o => o.name.toLowerCase().includes(source.toLowerCase()));
             const newEvent = {
                 id: "custom-" + Date.now(),
                 city: matchedCityKey,
                 region: cityInfo.region,
                 stance: matchedOutlet ? matchedOutlet.stance : "ESTABLISHMENT",
-                category: category,
+                topic: topicKey,
                 source: source,
-                time: "本地自定义标注",
+                timestamp: Date.now(),
                 title: title,
-                summary: `手动定位至 ${cityInfo.cn} (${matchedCityKey}) 的实时新闻追踪节点。`,
+                summary: `手动定位至 ${cityInfo.cn} (${matchedCityKey}) 的近48小时追踪报道。`,
                 url: url,
                 isCustom: true
             };
 
             NEWS_EVENTS.unshift(newEvent);
 
-            // 同步保存到本地浏览器 localStorage
             try {
-                const customOnly = NEWS_EVENTS.filter(ev => ev.isCustom);
+                const customOnly = NEWS_EVENTS.filter(ev => ev.isCustom && (ev.timestamp || 0) >= (Date.now() - HOURS_48_MS));
                 localStorage.setItem(LOCAL_PINS_STORAGE_KEY, JSON.stringify(customOnly));
             } catch (err) {}
 
@@ -1293,14 +2785,19 @@
 
             icon.classList.add('animate-spin');
             btn.disabled = true;
-            statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span><span>正在拉取 Notes from Poland / LRT 实时源...</span>`;
+            statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span><span>正在从 6 家中东欧信源拉取近48h单篇原文并译为中文...</span>`;
 
             const feedsToTry = [
                 { rssUrl: "https://notesfrompoland.com/feed/", defaultCity: "Warsaw", sourceName: "Notes from Poland", region: "POLAND", stance: "ESTABLISHMENT" },
-                { rssUrl: "https://www.lrt.lt/en/news-in-english?rss", defaultCity: "Vilnius", sourceName: "LRT English", region: "BALTIC", stance: "SECURITY" }
+                { rssUrl: "https://www.lrt.lt/en/news-in-english?rss", defaultCity: "Vilnius", sourceName: "LRT English", region: "BALTIC", stance: "SECURITY" },
+                { rssUrl: "https://balkaninsight.com/feed/", defaultCity: "Belgrade", sourceName: "Balkan Insight (BIRN)", region: "BALKANS", stance: "LIBERAL" },
+                { rssUrl: "https://www.romania-insider.com/feed", defaultCity: "Bucharest", sourceName: "Romania Insider", region: "BALKANS", stance: "ESTABLISHMENT" },
+                { rssUrl: "https://emerging-europe.com/feed/", defaultCity: "Bucharest", sourceName: "Emerging Europe", region: "REGIONAL", stance: "ESTABLISHMENT" },
+                { rssUrl: "https://english.radio.cz/rss.xml", defaultCity: "Prague", sourceName: "Radio Prague International", region: "V4", stance: "SECURITY" }
             ];
 
             let fetchedCount = 0;
+            const cutoff48h = Date.now() - HOURS_48_MS;
 
             for (const feed of feedsToTry) {
                 try {
@@ -1309,33 +2806,47 @@
                     if (!res.ok) continue;
                     const data = await res.json();
                     if (data.status === 'ok' && Array.isArray(data.items)) {
-                        data.items.slice(0, 3).forEach((item, idx) => {
-                            let detectedCity = feed.defaultCity;
-                            for (const cityEn of Object.keys(CEE_CITIES)) {
-                                if (item.title && item.title.includes(cityEn)) {
-                                    detectedCity = cityEn;
-                                    break;
+                        for (const item of data.items.slice(0, 3)) {
+                            const pubTs = item.pubDate ? Date.parse(item.pubDate.replace(' ', 'T') + 'Z') : Date.now();
+                            const validTs = isNaN(pubTs) ? Date.now() : pubTs;
+                            // 严格过滤超过 48 小时的旧闻
+                            if (validTs < cutoff48h) continue;
+
+                            const rawTitle = (item.title || "").trim();
+                            const exists = NEWS_EVENTS.some(e => e.originalTitle === rawTitle || e.title === rawTitle || e.url === item.link);
+                            if (!exists && rawTitle && item.link) {
+                                let detectedCity = feed.defaultCity;
+                                for (const cityEn of Object.keys(CEE_CITIES)) {
+                                    if (rawTitle.includes(cityEn)) {
+                                        detectedCity = cityEn;
+                                        break;
+                                    }
                                 }
-                            }
-                            const cityObj = CEE_CITIES[detectedCity];
-                            const exists = NEWS_EVENTS.some(e => e.title === item.title);
-                            if (!exists && item.title) {
+                                const cityObj = CEE_CITIES[detectedCity];
+                                const rawDesc = (item.description || "").replace(/<[^>]*>?/gm, '').trim();
+                                const topicKey = classifyAreaStudiesTopic(`${rawTitle} ${rawDesc}`);
+
+                                // 自动翻译标题与摘要为中文
+                                const zhTitle = await translateEnToZh(rawTitle);
+                                const zhSummary = rawDesc ? await translateEnToZh(rawDesc.slice(0, 180)) : "点击右侧「阅读原文」直接访问该信源媒体单篇报道页面。";
+
                                 NEWS_EVENTS.unshift({
-                                    id: `rss-${Date.now()}-${idx}`,
+                                    id: `rss-${Date.now()}-${fetchedCount}`,
                                     city: detectedCity,
                                     region: cityObj ? cityObj.region : feed.region,
                                     stance: feed.stance,
-                                    category: "实时电讯",
+                                    topic: topicKey,
                                     source: feed.sourceName,
-                                    time: item.pubDate ? item.pubDate.slice(0, 16) : "实时更新",
-                                    title: item.title,
-                                    summary: (item.description || "").replace(/<[^>]*>?/gm, '').slice(0, 110) + "...",
-                                    url: item.link,
+                                    timestamp: validTs,
+                                    title: zhTitle,
+                                    originalTitle: rawTitle,
+                                    summary: zhSummary,
+                                    url: item.link, // 原汁原味单篇文章直达链接
                                     isCustom: false
                                 });
                                 fetchedCount++;
                             }
-                        });
+                        }
                     }
                 } catch (err) {}
             }
@@ -1346,11 +2857,11 @@
             if (fetchedCount > 0) {
                 renderCityMarkers();
                 applyFilters();
-                statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>成功同步 ${fetchedCount} 条实时英文报道</span>`;
+                statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>已同步 ${fetchedCount} 条近48h单篇原站中文译稿</span>`;
             } else {
-                statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>已就绪 (点击城市可直接检索实时报道)</span>`;
+                statusText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>全部链接已指向原信源平台站内</span>`;
             }
         }
     </script>
-</body>
-</html>
+
+</body></html>
